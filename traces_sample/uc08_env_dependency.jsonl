@@ -1,0 +1,21 @@
+{"run_id": "uc08_env_dependency", "seq": 1, "ts": "2026-12-04T16:33:50.251+00:00", "kind": "run.start", "workflow": "log_triage"}
+{"run_id": "uc08_env_dependency", "seq": 2, "ts": "2026-12-04T16:33:50.273+00:00", "kind": "node.start", "name": "log_triage.sanitize"}
+{"run_id": "uc08_env_dependency", "seq": 3, "ts": "2026-12-04T16:33:50.275+00:00", "kind": "node.end", "name": "log_triage.sanitize", "duration_ms": 0.12}
+{"run_id": "uc08_env_dependency", "seq": 4, "ts": "2026-12-04T16:33:50.277+00:00", "kind": "node.start", "name": "log_triage.compress_log"}
+{"run_id": "uc08_env_dependency", "seq": 5, "ts": "2026-12-04T16:33:50.279+00:00", "kind": "log_triage.compressed", "original_lines": 2, "kept_lines": 2, "original_chars": 93, "kept_chars": 92, "was_truncated": false, "error_signature": "ModuleNotFoundError: No module named 'pydantic_settings' @ collecting"}
+{"run_id": "uc08_env_dependency", "seq": 6, "ts": "2026-12-04T16:33:50.281+00:00", "kind": "node.end", "name": "log_triage.compress_log", "duration_ms": 2.46}
+{"run_id": "uc08_env_dependency", "seq": 7, "ts": "2026-12-04T16:33:50.284+00:00", "kind": "node.start", "name": "log_triage.lookup_memory"}
+{"run_id": "uc08_env_dependency", "seq": 8, "ts": "2026-12-04T16:33:50.288+00:00", "kind": "log_triage.memory_lookup", "matches": 0, "error_signature": "ModuleNotFoundError: No module named 'pydantic_settings' @ collecting"}
+{"run_id": "uc08_env_dependency", "seq": 9, "ts": "2026-12-04T16:33:50.289+00:00", "kind": "node.end", "name": "log_triage.lookup_memory", "duration_ms": 4.3}
+{"run_id": "uc08_env_dependency", "seq": 10, "ts": "2026-12-04T16:33:50.291+00:00", "kind": "node.start", "name": "log_triage.retrieve_rag"}
+{"run_id": "uc08_env_dependency", "seq": 11, "ts": "2026-12-04T16:33:50.326+00:00", "kind": "log_triage.rag_retrieve", "hits": 5}
+{"run_id": "uc08_env_dependency", "seq": 12, "ts": "2026-12-04T16:33:50.327+00:00", "kind": "node.end", "name": "log_triage.retrieve_rag", "duration_ms": 34.63}
+{"run_id": "uc08_env_dependency", "seq": 13, "ts": "2026-12-04T16:33:50.330+00:00", "kind": "node.start", "name": "log_triage.analyze"}
+{"run_id": "uc08_env_dependency", "seq": 14, "ts": "2026-12-04T16:33:50.339+00:00", "kind": "skill.load", "name": "bug-triage", "path": "skills/bug-triage/SKILL.md"}
+{"run_id": "uc08_env_dependency", "seq": 15, "ts": "2026-12-04T16:33:50.356+00:00", "kind": "llm.call", "step": 1, "input_tokens": 100, "output_tokens": 20, "context_by_source": {"files": 0, "chat": 9, "system_prompt": 43, "skill": 0, "other": 48}, "context_contents": {"messages": [{"role": "system", "chars": 4407}, {"role": "user", "chars": 953}], "tools": ["list_dir", "rag_search", "read_file", "search_code", "submit_log_triage"]}, "cached_input_tokens": 0, "cost_usd": null, "duration_ms": 0.47, "stop_reason": "tool_use", "requested_tools": ["submit_log_triage"]}
+{"run_id": "uc08_env_dependency", "seq": 16, "ts": "2026-12-04T16:33:50.360+00:00", "kind": "submit.ok", "step": 1, "repairs": 0}
+{"run_id": "uc08_env_dependency", "seq": 17, "ts": "2026-12-04T16:33:50.361+00:00", "kind": "node.end", "name": "log_triage.analyze", "duration_ms": 29.58}
+{"run_id": "uc08_env_dependency", "seq": 18, "ts": "2026-12-04T16:33:50.362+00:00", "kind": "node.start", "name": "log_triage.finalize"}
+{"run_id": "uc08_env_dependency", "seq": 19, "ts": "2026-12-04T16:33:50.378+00:00", "kind": "log_triage.memory_saved", "incident_id": 4}
+{"run_id": "uc08_env_dependency", "seq": 20, "ts": "2026-12-04T16:33:50.379+00:00", "kind": "node.end", "name": "log_triage.finalize", "duration_ms": 15.65}
+{"run_id": "uc08_env_dependency", "seq": 21, "ts": "2026-12-04T16:33:50.380+00:00", "kind": "run.end", "workflow": "log_triage", "status": "success", "category": "environment_dependency", "incident_id": 4}

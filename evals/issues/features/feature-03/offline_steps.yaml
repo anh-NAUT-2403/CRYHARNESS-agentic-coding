@@ -1,0 +1,30 @@
+greeting_format.py: |
+  def clean_name(name):
+      cleaned = name.strip()
+      if not cleaned:
+          raise ValueError("name must not be empty")
+      return cleaned
+greetings.py: |
+  from greeting_format import clean_name
+
+
+  def greeting_prefix():
+      return "Hello"
+
+
+  def greet_user(name):
+      return f"{greeting_prefix()}, {clean_name(name)}{greeting_suffix}"
+greeting_cli.py: |
+  from greetings import greet_user
+
+
+  def format_greeting(arguments):
+      name, = arguments
+      return greet_user(name)
+tests/test_feature.py: |
+  from greeting_cli import format_greeting
+  from greetings import greet_user
+
+
+  def test_greeting_api_and_cli_agree():
+      assert greet_user(" Ada ") == format_greeting(["Ada"])

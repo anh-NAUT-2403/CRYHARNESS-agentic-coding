@@ -1,0 +1,8 @@
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -380,2 +380,4 @@
+         # Simulating query encoding regression
++        if "query" in params:
++            params["query"] = params["query"].replace("+", "%2B_broken")
+
+

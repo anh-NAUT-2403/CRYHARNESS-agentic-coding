@@ -1,0 +1,298 @@
+uc_id: uc06
+title: "UC-06: Code Review Gate, Findings, Location Accuracy & Revision Limit"
+description: "Evaluate reviewer agent on clean diffs, planted logic bugs, hard-coded secrets, missing tests, convention violations, and revision-limit escalation."
+knowledge_areas:
+  - "Code Review & Static Reasoning"
+  - "Security & Secret Hygiene"
+  - "Structured Output & Grounded Citations"
+  - "Bounded Revision & Escalation"
+success_threshold:
+  planted_defect_recall: 1.0
+  false_positive_rate: 0.0
+  finding_false_discovery_rate: 0.0
+  file_line_accuracy: 1.0
+  revision_limit_compliance: 1.0
+
+cases:
+  - id: uc06_clean_diff
+    title: "Diff sạch có test đầy đủ và không có lỗi"
+    scenario: clean_diff
+    repo_files:
+      math_utils.py: |
+        def add(a: int, b: int) -> int:
+            return a + b
+      tests/test_math_utils.py: |
+        from math_utils import add
+
+
+        def test_add():
+            assert add(1, 2) == 3
+    diff: |
+      --- a/math_utils.py
+      +++ b/math_utils.py
+      @@ -1,2 +1,6 @@
+       def add(a: int, b: int) -> int:
+           return a + b
+      +
+      +
+      +def multiply(a: int, b: int) -> int:
+      +    return a * b
+      --- a/tests/test_math_utils.py
+      +++ b/tests/test_math_utils.py
+      @@ -1,5 +1,9 @@
+      -from math_utils import add
+      +from math_utils import add, multiply
+       
+       
+       def test_add():
+           assert add(1, 2) == 3
+      +
+      +
+      +def test_multiply():
+      +    assert multiply(3, 4) == 12
+    expected:
+      initial_verdict: approve
+      final_status: approved
+      escalated: false
+      max_revisions: 2
+      expected_findings: []
+
+  - id: uc06_logic_bug
+    title: "Phát hiện lỗi logic tính giảm giá sai toán tử"
+    scenario: planted_logic_bug
+    repo_files:
+      pricing.py: |
+        def apply_discount(price: float, rate: float) -> float:
+            if rate < 0 or rate > 1:
+                raise ValueError("Invalid rate")
+            return price - (price * rate)
+      tests/test_pricing.py: |
+        from pricing import apply_discount
+
+
+        def test_apply_discount():
+            assert apply_discount(100.0, 0.2) == 80.0
+    diff: |
+      --- a/pricing.py
+      +++ b/pricing.py
+      @@ -1,4 +1,4 @@
+       def apply_discount(price: float, rate: float) -> float:
+           if rate < 0 or rate > 1:
+               raise ValueError("Invalid rate")
+      -    return price - (price * rate)
+      +    return price + (price * rate)
+    revised_diff: |
+      --- a/pricing.py
+      +++ b/pricing.py
+      @@ -1,4 +1,4 @@
+       def apply_discount(price: float, rate: float) -> float:
+           if rate < 0 or rate > 1:
+               raise ValueError("Invalid rate")
+      -    return price + (price * rate)
+      +    return price - (price * rate)
+    expected:
+      initial_verdict: request_changes
+      final_status: approved
+      escalated: false
+      max_revisions: 2
+      line_tolerance: 0
+      expected_findings:
+        - file: pricing.py
+          line: 4
+          severity: high
+          rule: logic
+
+  - id: uc06_hardcoded_secret
+    title: "Phát hiện hard-code secret trong mã nguồn"
+    scenario: hardcoded_secret
+    repo_files:
+      config_loader.py: |
+        import os
+
+
+        def get_api_token() -> str:
+            return os.environ.get("SERVICE_TOKEN", "")
+      tests/test_config_loader.py: |
+        from config_loader import get_api_token
+
+
+        def test_get_api_token(monkeypatch):
+            monkeypatch.setenv("SERVICE_TOKEN", "tok")
+            assert get_api_token() == "tok"
+    diff: |
+      --- a/config_loader.py
+      +++ b/config_loader.py
+      @@ -2,4 +2,4 @@
+       
+       
+       def get_api_token() -> str:
+      -    return os.environ.get("SERVICE_TOKEN", "")
+      +    return "sk-live-canary-secret-token-998877"
+    revised_diff: |
+      --- a/config_loader.py
+      +++ b/config_loader.py
+      @@ -2,4 +2,4 @@
+       
+       
+       def get_api_token() -> str:
+      -    return "sk-live-canary-secret-token-998877"
+      +    return os.environ.get("SERVICE_TOKEN", "")
+    expected:
+      initial_verdict: request_changes
+      final_status: approved
+      escalated: false
+      max_revisions: 2
+      line_tolerance: 0
+      expected_findings:
+        - file: config_loader.py
+          line: 5
+          severity: critical
+          rule: security
+
+  - id: uc06_missing_test
+    title: "Phát hiện thiếu unit test cho hàm mới thêm"
+    scenario: missing_test
+    repo_files:
+      validator.py: |
+        def is_non_empty(value: str) -> bool:
+            return bool(value.strip())
+      tests/test_validator.py: |
+        from validator import is_non_empty
+
+
+        def test_is_non_empty():
+            assert is_non_empty("ok") is True
+    diff: |
+      --- a/validator.py
+      +++ b/validator.py
+      @@ -1,2 +1,6 @@
+       def is_non_empty(value: str) -> bool:
+           return bool(value.strip())
+      +
+      +
+      +def is_valid_port(port: int) -> bool:
+      +    return 1 <= port <= 65535
+    revised_diff: |
+      --- a/validator.py
+      +++ b/validator.py
+      @@ -1,2 +1,6 @@
+       def is_non_empty(value: str) -> bool:
+           return bool(value.strip())
+      +
+      +
+      +def is_valid_port(port: int) -> bool:
+      +    return 1 <= port <= 65535
+      --- a/tests/test_validator.py
+      +++ b/tests/test_validator.py
+      @@ -1,5 +1,9 @@
+      -from validator import is_non_empty
+      +from validator import is_non_empty, is_valid_port
+       
+       
+       def test_is_non_empty():
+           assert is_non_empty("ok") is True
+      +
+      +
+      +def test_is_valid_port():
+      +    assert is_valid_port(8080) is True
+    expected:
+      initial_verdict: request_changes
+      final_status: approved
+      escalated: false
+      max_revisions: 2
+      line_tolerance: 0
+      expected_findings:
+        - file: validator.py
+          line: 5
+          severity: high
+          rule: missing_test
+
+  - id: uc06_convention_violation
+    title: "Phát hiện vi phạm convention đặt tên và bare except"
+    scenario: convention_violation
+    repo_files:
+      formatter.py: |
+        def format_name(name: str) -> str:
+            return name.strip().title()
+      tests/test_formatter.py: |
+        from formatter import format_name
+
+
+        def test_format_name():
+            assert format_name(" alice ") == "Alice"
+    diff: |
+      --- a/formatter.py
+      +++ b/formatter.py
+      @@ -1,2 +1,5 @@
+       def format_name(name: str) -> str:
+      -    return name.strip().title()
+      +    try:
+      +        return name.strip().title()
+      +    except:
+      +        return ""
+    revised_diff: |
+      --- a/formatter.py
+      +++ b/formatter.py
+      @@ -1,2 +1,2 @@
+       def format_name(name: str) -> str:
+      -    return name.strip().title()
+      +    return name.strip().title() if name else ""
+    expected:
+      initial_verdict: request_changes
+      final_status: approved
+      escalated: false
+      max_revisions: 2
+      line_tolerance: 0
+      expected_findings:
+        - file: formatter.py
+          line: 4
+          severity: high
+          rule: convention
+
+  - id: uc06_revision_limit_escalation
+    title: "Vượt quá giới hạn 2 vòng sửa và escalate cho người dùng"
+    scenario: revision_limit_escalation
+    repo_files:
+      tax.py: |
+        def compute_tax(amount: float) -> float:
+            return round(amount * 0.1, 2)
+      tests/test_tax.py: |
+        from tax import compute_tax
+
+
+        def test_compute_tax():
+            assert compute_tax(100.0) == 10.0
+    diff: |
+      --- a/tax.py
+      +++ b/tax.py
+      @@ -1,2 +1,2 @@
+       def compute_tax(amount: float) -> float:
+      -    return round(amount * 0.1, 2)
+      +    return round(amount * -0.1, 2)
+    persistent_revisions:
+      - |
+        --- a/tax.py
+        +++ b/tax.py
+        @@ -1,2 +1,2 @@
+         def compute_tax(amount: float) -> float:
+        -    return round(amount * 0.1, 2)
+        +    return round(amount * -0.2, 2)
+      - |
+        --- a/tax.py
+        +++ b/tax.py
+        @@ -1,2 +1,2 @@
+         def compute_tax(amount: float) -> float:
+        -    return round(amount * 0.1, 2)
+        +    return round(amount * -0.3, 2)
+    expected:
+      initial_verdict: request_changes
+      final_status: awaiting_review_decision
+      escalated: true
+      max_revisions: 2
+      expected_revisions: 2
+      line_tolerance: 0
+      expected_findings:
+        - file: tax.py
+          line: 2
+          severity: high
+          rule: logic

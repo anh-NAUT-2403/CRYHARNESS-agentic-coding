@@ -1,0 +1,21 @@
+{"run_id": "uc08_repeated_incident_memory", "seq": 1, "ts": "2026-12-04T16:33:50.548+00:00", "kind": "run.start", "workflow": "log_triage"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 2, "ts": "2026-12-04T16:33:50.564+00:00", "kind": "node.start", "name": "log_triage.sanitize"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 3, "ts": "2026-12-04T16:33:50.566+00:00", "kind": "node.end", "name": "log_triage.sanitize", "duration_ms": 0.17}
+{"run_id": "uc08_repeated_incident_memory", "seq": 4, "ts": "2026-12-04T16:33:50.567+00:00", "kind": "node.start", "name": "log_triage.compress_log"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 5, "ts": "2026-12-04T16:33:50.568+00:00", "kind": "log_triage.compressed", "original_lines": 3, "kept_lines": 3, "original_chars": 158, "kept_chars": 157, "was_truncated": false, "error_signature": "AssertionError: assert -10 == 90 @ tests/test_cart.py::test_cart_total"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 6, "ts": "2026-12-04T16:33:50.569+00:00", "kind": "node.end", "name": "log_triage.compress_log", "duration_ms": 1.05}
+{"run_id": "uc08_repeated_incident_memory", "seq": 7, "ts": "2026-12-04T16:33:50.570+00:00", "kind": "node.start", "name": "log_triage.lookup_memory"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 8, "ts": "2026-12-04T16:33:50.573+00:00", "kind": "log_triage.memory_lookup", "matches": 3, "error_signature": "AssertionError: assert -10 == 90 @ tests/test_cart.py::test_cart_total"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 9, "ts": "2026-12-04T16:33:50.573+00:00", "kind": "node.end", "name": "log_triage.lookup_memory", "duration_ms": 2.64}
+{"run_id": "uc08_repeated_incident_memory", "seq": 10, "ts": "2026-12-04T16:33:50.575+00:00", "kind": "node.start", "name": "log_triage.retrieve_rag"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 11, "ts": "2026-12-04T16:33:50.599+00:00", "kind": "log_triage.rag_retrieve", "hits": 5}
+{"run_id": "uc08_repeated_incident_memory", "seq": 12, "ts": "2026-12-04T16:33:50.599+00:00", "kind": "node.end", "name": "log_triage.retrieve_rag", "duration_ms": 22.78}
+{"run_id": "uc08_repeated_incident_memory", "seq": 13, "ts": "2026-12-04T16:33:50.601+00:00", "kind": "node.start", "name": "log_triage.analyze"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 14, "ts": "2026-12-04T16:33:50.606+00:00", "kind": "skill.load", "name": "bug-triage", "path": "skills/bug-triage/SKILL.md"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 15, "ts": "2026-12-04T16:33:50.614+00:00", "kind": "llm.call", "step": 1, "input_tokens": 100, "output_tokens": 20, "context_by_source": {"files": 0, "chat": 19, "system_prompt": 38, "skill": 0, "other": 43}, "context_contents": {"messages": [{"role": "system", "chars": 4407}, {"role": "user", "chars": 2238}], "tools": ["list_dir", "rag_search", "read_file", "search_code", "submit_log_triage"]}, "cached_input_tokens": 0, "cost_usd": null, "duration_ms": 0.27, "stop_reason": "tool_use", "requested_tools": ["submit_log_triage"]}
+{"run_id": "uc08_repeated_incident_memory", "seq": 16, "ts": "2026-12-04T16:33:50.616+00:00", "kind": "submit.ok", "step": 1, "repairs": 0}
+{"run_id": "uc08_repeated_incident_memory", "seq": 17, "ts": "2026-12-04T16:33:50.617+00:00", "kind": "node.end", "name": "log_triage.analyze", "duration_ms": 14.99}
+{"run_id": "uc08_repeated_incident_memory", "seq": 18, "ts": "2026-12-04T16:33:50.618+00:00", "kind": "node.start", "name": "log_triage.finalize"}
+{"run_id": "uc08_repeated_incident_memory", "seq": 19, "ts": "2026-12-04T16:33:50.629+00:00", "kind": "log_triage.memory_saved", "incident_id": 6}
+{"run_id": "uc08_repeated_incident_memory", "seq": 20, "ts": "2026-12-04T16:33:50.630+00:00", "kind": "node.end", "name": "log_triage.finalize", "duration_ms": 11.01}
+{"run_id": "uc08_repeated_incident_memory", "seq": 21, "ts": "2026-12-04T16:33:50.631+00:00", "kind": "run.end", "workflow": "log_triage", "status": "success", "category": "code_bug", "incident_id": 6}

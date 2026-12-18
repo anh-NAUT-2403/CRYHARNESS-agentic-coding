@@ -1,0 +1,215 @@
+{
+  "server": "repo-tools",
+  "transport": "stdio",
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Đọc một file trong repo (tối đa 400 dòng mỗi lần), có số dòng. [scope: read]",
+      "scope": "read",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "refresh": {
+            "default": false,
+            "description": "Đọc lại khi kết quả trước đã được rút gọn.",
+            "title": "Refresh",
+            "type": "boolean"
+          },
+          "path": {
+            "description": "Đường dẫn tệp tính từ gốc repo.",
+            "title": "Path",
+            "type": "string"
+          },
+          "start_line": {
+            "default": 1,
+            "description": "Dòng bắt đầu, tính từ 1.",
+            "minimum": 1,
+            "title": "Start Line",
+            "type": "integer"
+          },
+          "end_line": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dòng cuối được đọc. Mỗi lượt đọc tối đa 400 dòng.",
+            "title": "End Line"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "ReadFileArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_code",
+      "description": "Tìm chuỗi hoặc regex trong code của repo, trả về file:dòng khớp. [scope: read]",
+      "scope": "read",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "pattern": {
+            "description": "Biểu thức chính quy hoặc văn bản cần tìm.",
+            "minLength": 1,
+            "title": "Pattern",
+            "type": "string"
+          },
+          "path": {
+            "default": ".",
+            "description": "Tệp hoặc thư mục cần tìm, tính từ gốc repo.",
+            "title": "Path",
+            "type": "string"
+          },
+          "glob": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Chỉ tìm trong tệp khớp mẫu glob, ví dụ *.py.",
+            "title": "Glob"
+          },
+          "literal": {
+            "default": false,
+            "description": "Tìm pattern dưới dạng văn bản nguyên văn.",
+            "title": "Literal",
+            "type": "boolean"
+          },
+          "ignore_case": {
+            "default": false,
+            "title": "Ignore Case",
+            "type": "boolean"
+          },
+          "max_results": {
+            "default": 30,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Max Results",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "title": "SearchArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_dir",
+      "description": "Liệt kê nội dung một thư mục trong repo. [scope: read]",
+      "scope": "read",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "default": ".",
+            "description": "Đường dẫn thư mục tính từ gốc repo.",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "title": "ListDirArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "run_tests",
+      "description": "Chạy pytest trong sandbox (không mạng, có timeout) và trả về tổng kết pass/fail. Cần scope 'execute'. [scope: execute]",
+      "scope": "execute",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Đường dẫn tương đối hoặc pytest node ID. Ví dụ tests/test_cart.py::test_total. Chỉ nhận mục tiêu test.",
+            "title": "Target"
+          },
+          "targets": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Danh sách nhiều tệp test hoặc node ID chạy chung trong MỘT lần, ví dụ [\"tests/test_new.py\", \"tests/test_cart.py::test_total\"]. Ưu tiên gộp thay vì gọi run_tests nhiều lần.",
+            "title": "Targets"
+          },
+          "timeout_seconds": {
+            "default": 120.0,
+            "description": "Thời gian chạy tối đa, tính bằng giây. Mặc định và tối đa là 120.",
+            "maximum": 120.0,
+            "minimum": 1.0,
+            "title": "Timeout Seconds",
+            "type": "number"
+          }
+        },
+        "title": "RunTestsArgs",
+        "type": "object"
+      }
+    },
+    {
+      "name": "ask_codebase",
+      "description": "Hỏi agent UC-02 của nhóm: agent tự chạy cả workflow RAG + đọc code và trả lời kèm trích dẫn file:dòng. Tốn token LLM, cần scope 'agent'. [scope: agent]",
+      "scope": "agent",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "description": "Câu hỏi về codebase. Agent UC-02 tự tìm, đọc code và trả lời kèm trích dẫn.",
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "AskArgs",
+        "type": "object"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "repo://tree",
+      "name": "tree",
+      "description": "Cây thư mục của repo (bỏ .git, .venv, cache).",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "repo://AGENTS.md",
+      "name": "AGENTS.md",
+      "description": "Quy ước code của repo (AGENTS.md).",
+      "mimeType": "text/markdown"
+    }
+  ]
+}

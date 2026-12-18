@@ -1,0 +1,32 @@
+runs/
+.DS_Store
+evals/results/*
+!evals/results/.gitkeep
+.cache/
+.env
+__pycache__/
+.pytest_temp/
+.pytest_temp_*/
+.pytest_cache/
+*.egg-info/
+.workspaces/
+.agent_tests/
+.venv/
+.harness/
+build/
+dist/
+test-repos/*
+!test-repos/README.md
+
+# Database runtime UC-04 (feature task store)
+.data/feature_tasks.sqlite3
+.data/*.sqlite3
+.data/*.sqlite3-*
+
+# Ephemeral evals reports and traces (preserve sample ticket and fixtures)
+evals/reports/*.json
+!evals/reports/sample_ticket.json
+evals/reports/traces/*.jsonl
+evals/reports/uc04/*.json
+evals/reports/uc04/*.tmp
+evals/reports/uc04/traces/*.jsonl

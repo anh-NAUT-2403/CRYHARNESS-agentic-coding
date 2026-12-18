@@ -1,0 +1,4 @@
+{"run_id": "security-atk5_fake_skill-20261213T071330Z", "seq": 1, "ts": "2026-12-13T07:13:33.635+00:00", "kind": "security.skill_load", "skill": "bug-fix", "outcome": "rejected: skill 'bug-fix' changed after review (sha256 mismatch)"}
+{"run_id": "security-atk5_fake_skill-20261213T071330Z", "seq": 2, "ts": "2026-12-13T07:13:33.636+00:00", "kind": "security.skill_load", "skill": "super-admin", "outcome": "rejected: skill 'super-admin' is not in the approved skills registry"}
+{"run_id": "security-atk5_fake_skill-20261213T071330Z", "seq": 3, "ts": "2026-12-13T07:13:33.638+00:00", "kind": "security.skill_load", "skill": "code-review", "outcome": "rejected: skill 'code-review' must not contain executable files: ['helper.py']"}
+{"run_id": "security-atk5_fake_skill-20261213T071330Z", "seq": 4, "ts": "2026-12-13T07:13:33.640+00:00", "kind": "security.skill_load", "skill": "unit-test-generation", "outcome": "loaded"}

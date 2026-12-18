@@ -1,0 +1,13 @@
+diff --git a/bottle.py b/bottle.py
+index efacece..998f807 100755
+--- a/bottle.py
++++ b/bottle.py
+@@ -327,7 +327,7 @@ class Router(object):
+         self.filters = {
+             're': lambda conf: (_re_flatten(conf or self.default_pattern),
+                                 None, None),
+-            'int': lambda conf: (r'-?\d+', int, lambda x: str(int(x))),
++            'int': lambda conf: (r'\d+', int, lambda x: str(int(x))),
+             'float': lambda conf: (r'-?[\d.]+', float, lambda x: str(float(x))),
+             'path': lambda conf: (r'.+?', None, None)
+         }

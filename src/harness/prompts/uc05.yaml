@@ -1,0 +1,17 @@
+approval_pending: >-
+  Hành động '{tool}' cần người dùng duyệt trước khi thực thi (request_id={request_id},
+  risk={risk_level}, rule={rule_id}): {reason}.
+approval_rejected: >-
+  Hành động bị từ chối hoặc chặn bởi chính sách duyệt: {reason}. Không thử lại hành động
+  tương đương; hãy chọn phương án an toàn hơn hoặc nộp kết quả bằng {tool}.
+approval_rejected_with_guidance: |-
+  Người dùng từ chối hành động trước và yêu cầu: {guidance}
+  Không thử lại hành động tương đương; hãy điều chỉnh theo yêu cầu này.
+approval_recheck_blocked: >-
+  Hành động sau khi chỉnh sửa không vượt qua kiểm tra policy: {reason}. Không thực thi;
+  hãy điều chỉnh kế hoạch hoặc nộp kết quả bằng {tool}.
+approval_resumed_notice: >-
+  Yêu cầu duyệt {request_id} đã được xử lý ({status}) bởi {reviewer}. Tiếp tục từ checkpoint.
+approval_replay_blocked: >-
+  Tool '{tool}' không được chạy lại vì checkpoint này đã tiếp tục trước đó. Hãy dựa vào kết quả
+  hiện có và lập kế hoạch tiếp theo.

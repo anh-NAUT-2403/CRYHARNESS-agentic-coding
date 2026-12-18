@@ -1,0 +1,36 @@
+{
+  "uc": "uc05",
+  "mode": "offline",
+  "run_id": "uc05-20261205T151345Z",
+  "status": "PASS",
+  "passed": 5,
+  "total": 5,
+  "trace_path": "C:\\Users\\Admin\\Desktop\\UI,UC5,UC7,UC4\\nhom-21\\evals\\reports\\uc05\\traces\\uc05-20261205T151345Z.jsonl",
+  "cases": [
+    {
+      "id": "uc05_policy_allow_pytest",
+      "passed": true,
+      "detail": "effect=allow"
+    },
+    {
+      "id": "uc05_policy_ask_python_script",
+      "passed": true,
+      "detail": "effect=ask, rule=interpreter_script"
+    },
+    {
+      "id": "uc05_policy_deny_secret_and_push",
+      "passed": true,
+      "detail": "secret=deny, push=deny"
+    },
+    {
+      "id": "uc05_loop_pause_approve_resume",
+      "passed": true,
+      "detail": "request_id=3e801b18-d43e-4753-9e0b-9d5d0f264f27, executed=['pip install requests']"
+    },
+    {
+      "id": "uc05_loop_edit_recheck_and_reject",
+      "passed": true,
+      "detail": "idempotent=True, edit_status=blocked, retry=deny"
+    }
+  ]
+}

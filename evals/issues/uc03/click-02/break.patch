@@ -1,0 +1,13 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index a70fd58..0563615 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -602,7 +602,7 @@ class BoolParamType(ParamType):
+ 
+         norm = value.strip().lower()
+ 
+-        if norm in {"1", "true", "t", "yes", "y", "on"}:
++        if norm in {"1", "true", "t", "yes", "y"}:
+             return True
+ 
+         if norm in {"0", "false", "f", "no", "n", "off"}:

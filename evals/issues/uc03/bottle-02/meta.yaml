@@ -1,0 +1,6 @@
+id: bottle-02
+repo: bottle
+kind: needs_repro_test
+expect: fix
+files:
+  - bottle.py

@@ -1,0 +1,20 @@
+{
+  "type": "bug",
+  "priority": "P1",
+  "priority_reason": "Crash division by zero khi gọi total([])",
+  "summary": "total() chia cho 0 khi giỏ rỗng",
+  "affected_files": [
+    "src/shop/cart.py"
+  ],
+  "reproduction_steps": [
+    "Gọi total([])"
+  ],
+  "acceptance_criteria": [
+    "total([]) trả về 0 thay vì ném ZeroDivisionError"
+  ],
+  "missing_info": [],
+  "clarifying_questions": [],
+  "warnings": [],
+  "route": "fix"
+}
+

@@ -1,0 +1,5 @@
+{
+  "title": "get_jobs('alpha') trả về job mang tag beta",
+  "body": "Tôi tạo một Scheduler mới. Job A được đăng ký bằng scheduler.every().day.do(job_a).tag('alpha'); job B bằng scheduler.every().day.do(job_b).tag('beta'). Khi gọi scheduler.get_jobs('alpha'), kết quả chứa job B thay vì job A. Gọi get_jobs() không truyền tag vẫn trả về cả hai job. Mong đợi get_jobs('alpha') chỉ trả về job A; tag không tồn tại phải trả danh sách rỗng. Hãy kiểm tra và phân loại issue này."
+}
+

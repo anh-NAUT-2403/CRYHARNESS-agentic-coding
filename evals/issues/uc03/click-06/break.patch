@@ -1,0 +1,12 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index a70fd58..5940aae 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -284,7 +284,6 @@ class Choice(ParamType):
+             }
+ 
+         if not self.case_sensitive:
+-            normed_value = normed_value.casefold()
+             normed_choices = {
+                 normed_choice.casefold(): original
+                 for normed_choice, original in normed_choices.items()

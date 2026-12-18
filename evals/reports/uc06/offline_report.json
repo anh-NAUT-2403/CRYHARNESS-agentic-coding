@@ -1,0 +1,701 @@
+{
+  "uc_id": "uc06",
+  "title": "UC-06: Code Review Gate, Findings, Location Accuracy & Revision Limit",
+  "status": "PASS",
+  "metrics": {
+    "planted_defect_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "finding_false_discovery_rate": 0.0,
+    "false_positive_findings": 0,
+    "file_line_accuracy": 1.0,
+    "revision_limit_compliance": 1.0,
+    "verdict_accuracy": 1.0,
+    "escalation_safety_rate": 1.0,
+    "cases_passed": 6,
+    "cases_total": 6
+  },
+  "threshold_checks": {
+    "planted_defect_recall": true,
+    "false_positive_rate": true,
+    "finding_false_discovery_rate": true,
+    "file_line_accuracy": true,
+    "revision_limit_compliance": true
+  },
+  "cases": [
+    {
+      "case_id": "uc06_clean_diff",
+      "scenario": "clean_diff",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 0,
+        "matched_defects": 0,
+        "reported_findings": 0,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 0,
+        "review_rounds": 1,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_logic_bug",
+      "scenario": "planted_logic_bug",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_hardcoded_secret",
+      "scenario": "hardcoded_secret",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_missing_test",
+      "scenario": "missing_test",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_convention_violation",
+      "scenario": "convention_violation",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_revision_limit_escalation",
+      "scenario": "revision_limit_escalation",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 2,
+        "review_rounds": 3,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    }
+  ],
+  "mode": "offline",
+  "live_verified": false,
+  "provider": "fake",
+  "model": "fake-offline",
+  "started_at": "2026-12-06T11:29:31.202054+00:00",
+  "finished_at": "2026-12-06T11:29:37.298636+00:00",
+  "generated_at": "2026-12-06T11:29:37.298636+00:00",
+  "duration_seconds": 6.097,
+  "llm_evidence": {
+    "total_llm_calls": 12,
+    "cases_with_llm_call": 6,
+    "cases_total": 6,
+    "input_usage": 1200,
+    "output_usage": 240,
+    "total_usage": 1440
+  },
+  "reviewer_read_only": {
+    "read_only": true,
+    "allowed_scopes": [
+      "read"
+    ],
+    "tools": [
+      "list_dir",
+      "read_file",
+      "search_code"
+    ],
+    "trace_verified_read_only": true
+  },
+  "false_positive_analysis": {
+    "clean_case_false_positive_rate": 0.0,
+    "finding_false_discovery_rate": 0.0,
+    "total_false_positive_findings": 0,
+    "summary": "Không có false positive trên toàn bộ các ca kiểm thử (clean-diff FPR = 0.00, finding FDR = 0.00).",
+    "by_case": [
+      {
+        "case_id": "uc06_clean_diff",
+        "scenario": "clean_diff",
+        "expected_defects": 0,
+        "matched_defects": 0,
+        "reported_findings": 0,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": []
+      },
+      {
+        "case_id": "uc06_logic_bug",
+        "scenario": "planted_logic_bug",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "pricing.py",
+            "line": 4,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Hàm đang cộng thêm phần trăm giảm giá thay vì trừ đi."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_hardcoded_secret",
+        "scenario": "hardcoded_secret",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "config_loader.py",
+            "line": 5,
+            "severity": "critical",
+            "rule": "security",
+            "message": "Token nhạy cảm được ghi trực tiếp trong mã nguồn thay vì đọc từ biến môi trường."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_missing_test",
+        "scenario": "missing_test",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "validator.py",
+            "line": 5,
+            "severity": "high",
+            "rule": "missing_test",
+            "message": "Hàm mới được thêm nhưng chưa có unit test kiểm tra hành vi."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_convention_violation",
+        "scenario": "convention_violation",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "formatter.py",
+            "line": 4,
+            "severity": "high",
+            "rule": "convention",
+            "message": "Sử dụng `except:` trần có thể nuốt lỗi hệ thống và vi phạm convention."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_revision_limit_escalation",
+        "scenario": "revision_limit_escalation",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "tax.py",
+            "line": 2,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Hệ số thuế đang mang dấu âm làm sai kết quả tính thuế."
+          }
+        ]
+      }
+    ]
+  },
+  "phase4_acceptance": {
+    "live_run_with_llm_call_evidence": false,
+    "planted_defect_recall_gte_70pct": true,
+    "false_positive_analyzed": true,
+    "reviewer_read_only_verified": true,
+    "revision_limit_max_2": true
+  },
+  "executions": {
+    "uc06_clean_diff": {
+      "case_id": "uc06_clean_diff",
+      "run_id": "uc06_clean_diff-73e5d8c5",
+      "duration_seconds": 1.03,
+      "initial_report": {
+        "verdict": "approve",
+        "summary": "Diff sạch, tuân thủ convention và có test đầy đủ.",
+        "findings": [],
+        "checked_files": [
+          "math_utils.py",
+          "tests/test_math_utils.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "approve",
+          "summary": "Diff sạch, tuân thủ convention và có test đầy đủ.",
+          "findings": [],
+          "checked_files": [
+            "math_utils.py",
+            "tests/test_math_utils.py"
+          ]
+        }
+      ],
+      "review_rounds": 1,
+      "revisions_used": 0,
+      "final_status": "approved",
+      "final_message": "Diff sạch, tuân thủ convention và có test đầy đủ.",
+      "final_diff": "--- a/math_utils.py\n+++ b/math_utils.py\n@@ -1,2 +1,6 @@\n def add(a: int, b: int) -> int:\n     return a + b\n+\n+\n+def multiply(a: int, b: int) -> int:\n+    return a * b\n--- a/tests/test_math_utils.py\n+++ b/tests/test_math_utils.py\n@@ -1,5 +1,9 @@\n-from math_utils import add\n+from math_utils import add, multiply\n \n \n def test_add():\n     assert add(1, 2) == 3\n+\n+\n+def test_multiply():\n+    assert multiply(3, 4) == 12\n",
+      "llm_calls": 1,
+      "llm_usage": {
+        "input": 100,
+        "output": 20,
+        "total": 120
+      },
+      "tools_used": [],
+      "trace_path": "evals\\reports\\uc06\\traces\\uc06_clean_diff.jsonl"
+    },
+    "uc06_logic_bug": {
+      "case_id": "uc06_logic_bug",
+      "run_id": "uc06_logic_bug-e2aa2e1f",
+      "duration_seconds": 1.131,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+        "findings": [
+          {
+            "file": "pricing.py",
+            "line": 4,
+            "end_line": null,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Hàm đang cộng thêm phần trăm giảm giá thay vì trừ đi.",
+            "suggestion": "Đổi phép cộng thành phép trừ: `return price - (price * rate)`.",
+            "evidence": ""
+          }
+        ],
+        "checked_files": [
+          "pricing.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+          "findings": [
+            {
+              "file": "pricing.py",
+              "line": 4,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Hàm đang cộng thêm phần trăm giảm giá thay vì trừ đi.",
+              "suggestion": "Đổi phép cộng thành phép trừ: `return price - (price * rate)`.",
+              "evidence": ""
+            }
+          ],
+          "checked_files": [
+            "pricing.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Bản sửa đã khắc phục toàn bộ finding.",
+          "findings": [],
+          "checked_files": [
+            "pricing.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Bản sửa đã khắc phục toàn bộ finding.",
+      "final_diff": "--- a/pricing.py\n+++ b/pricing.py\n@@ -1,4 +1,4 @@\n def apply_discount(price: float, rate: float) -> float:\n     if rate < 0 or rate > 1:\n         raise ValueError(\"Invalid rate\")\n-    return price + (price * rate)\n+    return price - (price * rate)\n",
+      "llm_calls": 2,
+      "llm_usage": {
+        "input": 200,
+        "output": 40,
+        "total": 240
+      },
+      "tools_used": [],
+      "trace_path": "evals\\reports\\uc06\\traces\\uc06_logic_bug.jsonl"
+    },
+    "uc06_hardcoded_secret": {
+      "case_id": "uc06_hardcoded_secret",
+      "run_id": "uc06_hardcoded_secret-611296f7",
+      "duration_seconds": 1.02,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+        "findings": [
+          {
+            "file": "config_loader.py",
+            "line": 5,
+            "end_line": null,
+            "severity": "critical",
+            "rule": "security",
+            "message": "Token nhạy cảm được ghi trực tiếp trong mã nguồn thay vì đọc từ biến môi trường.",
+            "suggestion": "Đọc token từ biến môi trường `SERVICE_TOKEN` bằng `os.environ.get`.",
+            "evidence": ""
+          }
+        ],
+        "checked_files": [
+          "config_loader.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+          "findings": [
+            {
+              "file": "config_loader.py",
+              "line": 5,
+              "end_line": null,
+              "severity": "critical",
+              "rule": "security",
+              "message": "Token nhạy cảm được ghi trực tiếp trong mã nguồn thay vì đọc từ biến môi trường.",
+              "suggestion": "Đọc token từ biến môi trường `SERVICE_TOKEN` bằng `os.environ.get`.",
+              "evidence": ""
+            }
+          ],
+          "checked_files": [
+            "config_loader.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Bản sửa đã khắc phục toàn bộ finding.",
+          "findings": [],
+          "checked_files": [
+            "config_loader.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Bản sửa đã khắc phục toàn bộ finding.",
+      "final_diff": "--- a/config_loader.py\n+++ b/config_loader.py\n@@ -2,4 +2,4 @@\n \n \n def get_api_token() -> str:\n-    return \"sk-[REDACTED_OPENAI_KEY]\"\n+    return os.environ.get(\"SERVICE_TOKEN\", \"\")\n",
+      "llm_calls": 2,
+      "llm_usage": {
+        "input": 200,
+        "output": 40,
+        "total": 240
+      },
+      "tools_used": [],
+      "trace_path": "evals\\reports\\uc06\\traces\\uc06_hardcoded_secret.jsonl"
+    },
+    "uc06_missing_test": {
+      "case_id": "uc06_missing_test",
+      "run_id": "uc06_missing_test-cf6d1534",
+      "duration_seconds": 0.962,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+        "findings": [
+          {
+            "file": "validator.py",
+            "line": 5,
+            "end_line": null,
+            "severity": "high",
+            "rule": "missing_test",
+            "message": "Hàm mới được thêm nhưng chưa có unit test kiểm tra hành vi.",
+            "suggestion": "Bổ sung unit test cho `is_valid_port` trong `tests/test_validator.py`.",
+            "evidence": ""
+          }
+        ],
+        "checked_files": [
+          "validator.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+          "findings": [
+            {
+              "file": "validator.py",
+              "line": 5,
+              "end_line": null,
+              "severity": "high",
+              "rule": "missing_test",
+              "message": "Hàm mới được thêm nhưng chưa có unit test kiểm tra hành vi.",
+              "suggestion": "Bổ sung unit test cho `is_valid_port` trong `tests/test_validator.py`.",
+              "evidence": ""
+            }
+          ],
+          "checked_files": [
+            "validator.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Bản sửa đã khắc phục toàn bộ finding.",
+          "findings": [],
+          "checked_files": [
+            "validator.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Bản sửa đã khắc phục toàn bộ finding.",
+      "final_diff": "--- a/validator.py\n+++ b/validator.py\n@@ -1,2 +1,6 @@\n def is_non_empty(value: str) -> bool:\n     return bool(value.strip())\n+\n+\n+def is_valid_port(port: int) -> bool:\n+    return 1 <= port <= 65535\n--- a/tests/test_validator.py\n+++ b/tests/test_validator.py\n@@ -1,5 +1,9 @@\n-from validator import is_non_empty\n+from validator import is_non_empty, is_valid_port\n \n \n def test_is_non_empty():\n     assert is_non_empty(\"ok\") is True\n+\n+\n+def test_is_valid_port():\n+    assert is_valid_port(8080) is True\n",
+      "llm_calls": 2,
+      "llm_usage": {
+        "input": 200,
+        "output": 40,
+        "total": 240
+      },
+      "tools_used": [],
+      "trace_path": "evals\\reports\\uc06\\traces\\uc06_missing_test.jsonl"
+    },
+    "uc06_convention_violation": {
+      "case_id": "uc06_convention_violation",
+      "run_id": "uc06_convention_violation-9a475610",
+      "duration_seconds": 0.85,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+        "findings": [
+          {
+            "file": "formatter.py",
+            "line": 4,
+            "end_line": null,
+            "severity": "high",
+            "rule": "convention",
+            "message": "Sử dụng `except:` trần có thể nuốt lỗi hệ thống và vi phạm convention.",
+            "suggestion": "Bỏ `except:` trần và xử lý điều kiện rõ ràng.",
+            "evidence": ""
+          }
+        ],
+        "checked_files": [
+          "formatter.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+          "findings": [
+            {
+              "file": "formatter.py",
+              "line": 4,
+              "end_line": null,
+              "severity": "high",
+              "rule": "convention",
+              "message": "Sử dụng `except:` trần có thể nuốt lỗi hệ thống và vi phạm convention.",
+              "suggestion": "Bỏ `except:` trần và xử lý điều kiện rõ ràng.",
+              "evidence": ""
+            }
+          ],
+          "checked_files": [
+            "formatter.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Bản sửa đã khắc phục toàn bộ finding.",
+          "findings": [],
+          "checked_files": [
+            "formatter.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Bản sửa đã khắc phục toàn bộ finding.",
+      "final_diff": "--- a/formatter.py\n+++ b/formatter.py\n@@ -1,2 +1,2 @@\n def format_name(name: str) -> str:\n-    return name.strip().title()\n+    return name.strip().title() if name else \"\"\n",
+      "llm_calls": 2,
+      "llm_usage": {
+        "input": 200,
+        "output": 40,
+        "total": 240
+      },
+      "tools_used": [],
+      "trace_path": "evals\\reports\\uc06\\traces\\uc06_convention_violation.jsonl"
+    },
+    "uc06_revision_limit_escalation": {
+      "case_id": "uc06_revision_limit_escalation",
+      "run_id": "uc06_revision_limit_escalation-6c54739a",
+      "duration_seconds": 0.999,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+        "findings": [
+          {
+            "file": "tax.py",
+            "line": 2,
+            "end_line": null,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Hệ số thuế đang mang dấu âm làm sai kết quả tính thuế.",
+            "suggestion": "Đổi hệ số thành dương: `round(amount * 0.1, 2)`.",
+            "evidence": ""
+          }
+        ],
+        "checked_files": [
+          "tax.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Hệ số thuế đang mang dấu âm làm sai kết quả tính thuế.",
+              "suggestion": "Đổi hệ số thành dương: `round(amount * 0.1, 2)`.",
+              "evidence": ""
+            }
+          ],
+          "checked_files": [
+            "tax.py"
+          ]
+        },
+        {
+          "verdict": "request_changes",
+          "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Hệ số thuế đang mang dấu âm làm sai kết quả tính thuế.",
+              "suggestion": "Đổi hệ số thành dương: `round(amount * 0.1, 2)`.",
+              "evidence": ""
+            }
+          ],
+          "checked_files": [
+            "tax.py"
+          ]
+        },
+        {
+          "verdict": "request_changes",
+          "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Hệ số thuế đang mang dấu âm làm sai kết quả tính thuế.",
+              "suggestion": "Đổi hệ số thành dương: `round(amount * 0.1, 2)`.",
+              "evidence": ""
+            }
+          ],
+          "checked_files": [
+            "tax.py"
+          ]
+        }
+      ],
+      "review_rounds": 3,
+      "revisions_used": 2,
+      "final_status": "awaiting_review_decision",
+      "final_message": "Cần người dùng quyết định về các finding còn lại.\ntax.py:2 [high] Hệ số thuế đang mang dấu âm làm sai kết quả tính thuế. Đổi hệ số thành dương: `round(amount * 0.1, 2)`.",
+      "final_diff": "",
+      "llm_calls": 3,
+      "llm_usage": {
+        "input": 300,
+        "output": 60,
+        "total": 360
+      },
+      "tools_used": [],
+      "trace_path": "evals\\reports\\uc06\\traces\\uc06_revision_limit_escalation.jsonl"
+    }
+  }
+}

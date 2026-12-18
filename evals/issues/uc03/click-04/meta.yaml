@@ -1,0 +1,7 @@
+id: click-04
+repo: click
+kind: two_files
+expect: fix
+files:
+  - src/click/core.py
+  - src/click/formatting.py

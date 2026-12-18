@@ -1,0 +1,47 @@
+{
+  "uc_id": "uc06_web_e2e",
+  "mode": "live",
+  "generated_at": "2026-12-05T12:31:55.308373+00:00",
+  "duration_seconds": 47.636,
+  "provider": "openai",
+  "model": "cx/gpt-6.2-sol",
+  "ui_verified": {
+    "index_http_200": true,
+    "app_js_has_renderCodeReview": true,
+    "api_bugfix_status_has_review_payload": true
+  },
+  "triage": {
+    "run_id": "20261205-123108-122b9e",
+    "route": "fix",
+    "status": "handoff",
+    "llm_calls": 3
+  },
+  "bugfix_and_review": {
+    "run_id": "20261205-123117-cf7ec4",
+    "status": "success",
+    "message": "Repair verified by full tests",
+    "diff": "diff --git a/pricing.py b/pricing.py\nindex 2b15887..ae4530c 100644\n--- a/pricing.py\n+++ b/pricing.py\n@@ -1,4 +1,4 @@\n def apply_discount(price: float, rate: float) -> float:\n     if rate < 0 or rate > 1:\n         raise ValueError('Invalid rate')\n-    return price + (price * rate)\n+    return price - (price * rate)\n",
+    "review": {
+      "status": "approved",
+      "escalated": false,
+      "message": "Bản vá trừ đúng khoản giảm giá, giữ nguyên kiểm tra rate. Test hiện có bao phủ ca 100.0 giảm 20% còn 80.0.",
+      "report": {
+        "verdict": "approve",
+        "summary": "Bản vá trừ đúng khoản giảm giá, giữ nguyên kiểm tra rate. Test hiện có bao phủ ca 100.0 giảm 20% còn 80.0.",
+        "findings": [],
+        "checked_files": [
+          "pricing.py",
+          "tests/test_pricing.py"
+        ]
+      }
+    },
+    "llm_calls": 7,
+    "review_event_kinds": [
+      "review.reviewer.start",
+      "review.verdict",
+      "review.reviewer.end"
+    ],
+    "trace_path": "evals\\reports\\uc06\\traces\\live_web_e2e_coder_reviewer.jsonl",
+    "sample_trace_path": "traces_sample\\uc06\\live_web_e2e_coder_reviewer.jsonl"
+  }
+}

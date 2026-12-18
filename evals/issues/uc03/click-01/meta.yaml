@@ -1,0 +1,6 @@
+id: click-01
+repo: click
+kind: single_file
+expect: fix
+files:
+  - src/click/types.py

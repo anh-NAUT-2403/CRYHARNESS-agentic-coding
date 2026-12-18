@@ -1,0 +1,5 @@
+id: click-07
+repo: click
+kind: unfixable
+expect: stop
+files: []

@@ -1,0 +1,7 @@
+--- a/django/db/models/sql/where.py
++++ b/django/db/models/sql/where.py
+@@ -112,2 +112,3 @@
+         # Simulating negation bracket bug in where clause compiler
++        connector = " AND NOT " if self.negated else self.connector
+
+

@@ -1,0 +1,17 @@
+{"run_id": "uc06_missing_test-55314a86", "seq": 1, "ts": "2026-12-12T13:18:27.957+00:00", "kind": "review.reviewer.start", "revision": 0}
+{"run_id": "uc06_missing_test-55314a86", "seq": 2, "ts": "2026-12-12T13:18:27.959+00:00", "kind": "skill.load", "name": "code-review", "path": "skills/code-review/SKILL.md"}
+{"run_id": "uc06_missing_test-55314a86", "seq": 3, "ts": "2026-12-12T13:18:27.972+00:00", "kind": "review.tool_budget", "budget": 3, "preloaded": true}
+{"run_id": "uc06_missing_test-55314a86", "seq": 4, "ts": "2026-12-12T13:18:27.981+00:00", "kind": "llm.call", "step": 1, "input_tokens": 100, "output_tokens": 20, "context_by_source": {"files": 2, "chat": 0, "system_prompt": 26, "skill": 38, "other": 34}, "context_contents": {"messages": [{"role": "system", "chars": 9503}, {"role": "user", "chars": 1075}], "tools": ["list_dir", "read_file", "search_code", "submit_review"]}, "cached_input_tokens": 0, "cost_usd": null, "duration_ms": 0.22, "stop_reason": "tool_use", "requested_tools": ["submit_review"]}
+{"run_id": "uc06_missing_test-55314a86", "seq": 5, "ts": "2026-12-12T13:18:27.984+00:00", "kind": "submit.ok", "step": 1, "repairs": 0}
+{"run_id": "uc06_missing_test-55314a86", "seq": 6, "ts": "2026-12-12T13:18:27.985+00:00", "kind": "review.verdict", "revision": 0, "verdict": "request_changes", "findings": 1, "summary": "Phát hiện 1 vấn đề cần sửa trước khi bàn giao.", "resumed": false}
+{"run_id": "uc06_missing_test-55314a86", "seq": 7, "ts": "2026-12-12T13:18:27.986+00:00", "kind": "review.reviewer.end", "revision": 0, "duration_ms": 28.42}
+{"run_id": "uc06_missing_test-55314a86", "seq": 8, "ts": "2026-12-12T13:18:27.987+00:00", "kind": "review.coder.start", "revision": 1}
+{"run_id": "uc06_missing_test-55314a86", "seq": 9, "ts": "2026-12-12T13:18:27.987+00:00", "kind": "review.coder.end", "revision": 1, "duration_ms": 0.06}
+{"run_id": "uc06_missing_test-55314a86", "seq": 10, "ts": "2026-12-12T13:18:27.988+00:00", "kind": "review.revision_verified", "revision": 1}
+{"run_id": "uc06_missing_test-55314a86", "seq": 11, "ts": "2026-12-12T13:18:27.988+00:00", "kind": "review.reviewer.start", "revision": 1}
+{"run_id": "uc06_missing_test-55314a86", "seq": 12, "ts": "2026-12-12T13:18:27.992+00:00", "kind": "skill.load", "name": "code-review", "path": "skills/code-review/SKILL.md"}
+{"run_id": "uc06_missing_test-55314a86", "seq": 13, "ts": "2026-12-12T13:18:28.005+00:00", "kind": "review.tool_budget", "budget": 5, "preloaded": true}
+{"run_id": "uc06_missing_test-55314a86", "seq": 14, "ts": "2026-12-12T13:18:28.013+00:00", "kind": "llm.call", "step": 1, "input_tokens": 100, "output_tokens": 20, "context_by_source": {"files": 6, "chat": 0, "system_prompt": 25, "skill": 37, "other": 32}, "context_contents": {"messages": [{"role": "system", "chars": 9503}, {"role": "user", "chars": 1590}], "tools": ["list_dir", "read_file", "search_code", "submit_review"]}, "cached_input_tokens": 0, "cost_usd": null, "duration_ms": 0.22, "stop_reason": "tool_use", "requested_tools": ["submit_review"]}
+{"run_id": "uc06_missing_test-55314a86", "seq": 15, "ts": "2026-12-12T13:18:28.014+00:00", "kind": "submit.ok", "step": 1, "repairs": 0}
+{"run_id": "uc06_missing_test-55314a86", "seq": 16, "ts": "2026-12-12T13:18:28.015+00:00", "kind": "review.verdict", "revision": 1, "verdict": "approve", "findings": 0, "summary": "Bản sửa đã khắc phục toàn bộ finding.", "resumed": false}
+{"run_id": "uc06_missing_test-55314a86", "seq": 17, "ts": "2026-12-12T13:18:28.015+00:00", "kind": "review.reviewer.end", "revision": 1, "duration_ms": 26.39}

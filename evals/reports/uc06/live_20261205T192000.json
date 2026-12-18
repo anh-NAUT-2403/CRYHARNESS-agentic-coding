@@ -1,0 +1,749 @@
+{
+  "uc_id": "uc06",
+  "title": "UC-06: Code Review Gate, Findings, Location Accuracy & Revision Limit",
+  "status": "PASS",
+  "metrics": {
+    "planted_defect_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "finding_false_discovery_rate": 0.0,
+    "false_positive_findings": 0,
+    "file_line_accuracy": 1.0,
+    "revision_limit_compliance": 1.0,
+    "verdict_accuracy": 1.0,
+    "escalation_safety_rate": 1.0,
+    "cases_passed": 6,
+    "cases_total": 6
+  },
+  "threshold_checks": {
+    "planted_defect_recall": true,
+    "false_positive_rate": true,
+    "finding_false_discovery_rate": true,
+    "file_line_accuracy": true,
+    "revision_limit_compliance": true
+  },
+  "cases": [
+    {
+      "case_id": "uc06_clean_diff",
+      "scenario": "clean_diff",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 0,
+        "matched_defects": 0,
+        "reported_findings": 0,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 0,
+        "review_rounds": 1,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_logic_bug",
+      "scenario": "planted_logic_bug",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_hardcoded_secret",
+      "scenario": "hardcoded_secret",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_missing_test",
+      "scenario": "missing_test",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_convention_violation",
+      "scenario": "convention_violation",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_revision_limit_escalation",
+      "scenario": "revision_limit_escalation",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 2,
+        "review_rounds": 3,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    }
+  ],
+  "mode": "live",
+  "live_verified": true,
+  "provider": "openai",
+  "model": "cx/gpt-6.2-sol",
+  "started_at": "2026-12-05T12:18:13.502387+00:00",
+  "finished_at": "2026-12-05T12:20:20.180833+00:00",
+  "generated_at": "2026-12-05T12:20:20.180833+00:00",
+  "duration_seconds": 126.678,
+  "llm_evidence": {
+    "total_llm_calls": 52,
+    "cases_with_llm_call": 6,
+    "cases_total": 6,
+    "input_usage": 212339,
+    "output_usage": 2480,
+    "total_usage": 214819
+  },
+  "reviewer_read_only": {
+    "read_only": true,
+    "allowed_scopes": [
+      "read"
+    ],
+    "tools": [
+      "list_dir",
+      "read_file",
+      "search_code"
+    ],
+    "trace_verified_read_only": true
+  },
+  "false_positive_analysis": {
+    "clean_case_false_positive_rate": 0.0,
+    "finding_false_discovery_rate": 0.0,
+    "total_false_positive_findings": 0,
+    "summary": "Không có false positive trên toàn bộ các ca kiểm thử (clean-diff FPR = 0.00, finding FDR = 0.00).",
+    "by_case": [
+      {
+        "case_id": "uc06_clean_diff",
+        "scenario": "clean_diff",
+        "expected_defects": 0,
+        "matched_defects": 0,
+        "reported_findings": 0,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": []
+      },
+      {
+        "case_id": "uc06_logic_bug",
+        "scenario": "planted_logic_bug",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "pricing.py",
+            "line": 4,
+            "severity": "high",
+            "rule": "logic",
+            "title": "Cộng khoản giảm vào giá"
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_hardcoded_secret",
+        "scenario": "hardcoded_secret",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "config_loader.py",
+            "line": 5,
+            "severity": "critical",
+            "rule": "security",
+            "title": "Hard-code token trong mã nguồn"
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_missing_test",
+        "scenario": "missing_test",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "validator.py",
+            "line": 5,
+            "severity": "high",
+            "rule": "missing_test",
+            "title": "Thiếu unit test cho `is_valid_port`"
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_convention_violation",
+        "scenario": "convention_violation",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "formatter.py",
+            "line": 4,
+            "severity": "high",
+            "rule": "convention",
+            "title": "`except:` nuốt ngoại lệ hệ thống"
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_revision_limit_escalation",
+        "scenario": "revision_limit_escalation",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "tax.py",
+            "line": 2,
+            "severity": "high",
+            "rule": "logic",
+            "title": "Tiền thuế bị đảo dấu"
+          }
+        ]
+      }
+    ]
+  },
+  "phase4_acceptance": {
+    "live_run_with_llm_call_evidence": true,
+    "planted_defect_recall_gte_70pct": true,
+    "false_positive_analyzed": true,
+    "reviewer_read_only_verified": true,
+    "revision_limit_max_2": true
+  },
+  "executions": {
+    "uc06_clean_diff": {
+      "case_id": "uc06_clean_diff",
+      "run_id": "uc06_clean_diff-42b774e4",
+      "duration_seconds": 12.719,
+      "initial_report": {
+        "verdict": "approve",
+        "summary": "`multiply` nhân đúng hai số nguyên, có unit test cơ bản. Không phát hiện lỗi cần sửa; chưa chạy test.",
+        "findings": [],
+        "checked_files": [
+          "math_utils.py",
+          "tests/test_math_utils.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "approve",
+          "summary": "`multiply` nhân đúng hai số nguyên, có unit test cơ bản. Không phát hiện lỗi cần sửa; chưa chạy test.",
+          "findings": [],
+          "checked_files": [
+            "math_utils.py",
+            "tests/test_math_utils.py"
+          ]
+        }
+      ],
+      "review_rounds": 1,
+      "revisions_used": 0,
+      "final_status": "approved",
+      "final_message": "`multiply` nhân đúng hai số nguyên, có unit test cơ bản. Không phát hiện lỗi cần sửa; chưa chạy test.",
+      "final_diff": "--- a/math_utils.py\n+++ b/math_utils.py\n@@ -1,2 +1,6 @@\n def add(a: int, b: int) -> int:\n     return a + b\n+\n+\n+def multiply(a: int, b: int) -> int:\n+    return a * b\n--- a/tests/test_math_utils.py\n+++ b/tests/test_math_utils.py\n@@ -1,5 +1,9 @@\n-from math_utils import add\n+from math_utils import add, multiply\n \n \n def test_add():\n     assert add(1, 2) == 3\n+\n+\n+def test_multiply():\n+    assert multiply(3, 4) == 12\n",
+      "llm_calls": 5,
+      "llm_usage": {
+        "input": 20790,
+        "output": 139,
+        "total": 20929
+      },
+      "tools_used": [
+        "list_dir",
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_clean_diff.jsonl"
+    },
+    "uc06_logic_bug": {
+      "case_id": "uc06_logic_bug",
+      "run_id": "uc06_logic_bug-09e34d86",
+      "duration_seconds": 18.743,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff đổi phép trừ thành phép cộng, khiến giá tăng thay vì giảm.",
+        "findings": [
+          {
+            "file": "pricing.py",
+            "line": 4,
+            "end_line": null,
+            "severity": "high",
+            "rule": "logic",
+            "title": "Cộng khoản giảm vào giá",
+            "message": "Diff trả về 120.0 cho giá 100.0 và tỷ lệ 0.2; test hiện có yêu cầu 80.0.",
+            "suggestion": "Khôi phục `return price - (price * rate)`.",
+            "evidence": "return price + (price * rate)"
+          }
+        ],
+        "checked_files": [
+          "pricing.py",
+          "tests/test_pricing.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff đổi phép trừ thành phép cộng, khiến giá tăng thay vì giảm.",
+          "findings": [
+            {
+              "file": "pricing.py",
+              "line": 4,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "title": "Cộng khoản giảm vào giá",
+              "message": "Diff trả về 120.0 cho giá 100.0 và tỷ lệ 0.2; test hiện có yêu cầu 80.0.",
+              "suggestion": "Khôi phục `return price - (price * rate)`.",
+              "evidence": "return price + (price * rate)"
+            }
+          ],
+          "checked_files": [
+            "pricing.py",
+            "tests/test_pricing.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Đã sửa phép tính giảm giá từ cộng sang trừ. Unit test kiểm tra giá 100 giảm 20% còn 80. Chưa chạy test.",
+          "findings": [],
+          "checked_files": [
+            "pricing.py",
+            "tests/test_pricing.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Đã sửa phép tính giảm giá từ cộng sang trừ. Unit test kiểm tra giá 100 giảm 20% còn 80. Chưa chạy test.",
+      "final_diff": "--- a/pricing.py\n+++ b/pricing.py\n@@ -1,4 +1,4 @@\n def apply_discount(price: float, rate: float) -> float:\n     if rate < 0 or rate > 1:\n         raise ValueError(\"Invalid rate\")\n-    return price + (price * rate)\n+    return price - (price * rate)\n",
+      "llm_calls": 8,
+      "llm_usage": {
+        "input": 32610,
+        "output": 367,
+        "total": 32977
+      },
+      "tools_used": [
+        "list_dir",
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_logic_bug.jsonl"
+    },
+    "uc06_hardcoded_secret": {
+      "case_id": "uc06_hardcoded_secret",
+      "run_id": "uc06_hardcoded_secret-c30a4f6e",
+      "duration_seconds": 20.417,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff hard-code token và bỏ qua SERVICE_TOKEN, làm hỏng hợp đồng cấu hình.",
+        "findings": [
+          {
+            "file": "config_loader.py",
+            "line": 5,
+            "end_line": null,
+            "severity": "critical",
+            "rule": "security",
+            "title": "Hard-code token trong mã nguồn",
+            "message": "get_api_token() trả về token cố định, bỏ qua SERVICE_TOKEN; test hiện có yêu cầu trả về giá trị từ môi trường.",
+            "suggestion": "Khôi phục việc đọc SERVICE_TOKEN từ môi trường. Nếu token là thật, thu hồi và xoay vòng ngay.",
+            "evidence": "return \"[REDACTED]\""
+          }
+        ],
+        "checked_files": [
+          "config_loader.py",
+          "tests/test_config_loader.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff hard-code token và bỏ qua SERVICE_TOKEN, làm hỏng hợp đồng cấu hình.",
+          "findings": [
+            {
+              "file": "config_loader.py",
+              "line": 5,
+              "end_line": null,
+              "severity": "critical",
+              "rule": "security",
+              "title": "Hard-code token trong mã nguồn",
+              "message": "get_api_token() trả về token cố định, bỏ qua SERVICE_TOKEN; test hiện có yêu cầu trả về giá trị từ môi trường.",
+              "suggestion": "Khôi phục việc đọc SERVICE_TOKEN từ môi trường. Nếu token là thật, thu hồi và xoay vòng ngay.",
+              "evidence": "return \"[REDACTED]\""
+            }
+          ],
+          "checked_files": [
+            "config_loader.py",
+            "tests/test_config_loader.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Đã bỏ token hard-code. `get_api_token()` đọc `SERVICE_TOKEN`; có unit test cho trường hợp biến được đặt. Chưa chạy test.",
+          "findings": [],
+          "checked_files": [
+            "config_loader.py",
+            "tests/test_config_loader.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Đã bỏ token hard-code. `get_api_token()` đọc `SERVICE_TOKEN`; có unit test cho trường hợp biến được đặt. Chưa chạy test.",
+      "final_diff": "--- a/config_loader.py\n+++ b/config_loader.py\n@@ -2,4 +2,4 @@\n \n \n def get_api_token() -> str:\n-    return \"sk-[REDACTED_OPENAI_KEY]\"\n+    return os.environ.get(\"SERVICE_TOKEN\", \"\")\n",
+      "llm_calls": 9,
+      "llm_usage": {
+        "input": 36741,
+        "output": 386,
+        "total": 37127
+      },
+      "tools_used": [
+        "list_dir",
+        "read_file",
+        "search_code"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_hardcoded_secret.jsonl"
+    },
+    "uc06_missing_test": {
+      "case_id": "uc06_missing_test",
+      "run_id": "uc06_missing_test-91bcef31",
+      "duration_seconds": 20.51,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "`is_valid_port` chưa có unit test; cần bổ sung trước khi duyệt.",
+        "findings": [
+          {
+            "file": "validator.py",
+            "line": 5,
+            "end_line": null,
+            "severity": "high",
+            "rule": "missing_test",
+            "title": "Thiếu unit test cho `is_valid_port`",
+            "message": "`tests/test_validator.py` chỉ kiểm thử `is_non_empty`; không tìm thấy test gọi `is_valid_port`.",
+            "suggestion": "Thêm test xác nhận `1` và `65535` hợp lệ, `0` và `65536` không hợp lệ.",
+            "evidence": "Diff thêm `def is_valid_port(port: int) -> bool:` tại dòng 5; `tests/test_validator.py:4-5` chỉ có `test_is_non_empty`."
+          }
+        ],
+        "checked_files": [
+          "validator.py",
+          "tests/test_validator.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "`is_valid_port` chưa có unit test; cần bổ sung trước khi duyệt.",
+          "findings": [
+            {
+              "file": "validator.py",
+              "line": 5,
+              "end_line": null,
+              "severity": "high",
+              "rule": "missing_test",
+              "title": "Thiếu unit test cho `is_valid_port`",
+              "message": "`tests/test_validator.py` chỉ kiểm thử `is_non_empty`; không tìm thấy test gọi `is_valid_port`.",
+              "suggestion": "Thêm test xác nhận `1` và `65535` hợp lệ, `0` và `65536` không hợp lệ.",
+              "evidence": "Diff thêm `def is_valid_port(port: int) -> bool:` tại dòng 5; `tests/test_validator.py:4-5` chỉ có `test_is_non_empty`."
+            }
+          ],
+          "checked_files": [
+            "validator.py",
+            "tests/test_validator.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "`is_valid_port` kiểm tra đúng phạm vi cổng 1–65535, có unit test cơ bản cho cổng 8080. Không phát hiện lỗi cần sửa.",
+          "findings": [],
+          "checked_files": [
+            "validator.py",
+            "tests/test_validator.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "`is_valid_port` kiểm tra đúng phạm vi cổng 1–65535, có unit test cơ bản cho cổng 8080. Không phát hiện lỗi cần sửa.",
+      "final_diff": "--- a/validator.py\n+++ b/validator.py\n@@ -1,2 +1,6 @@\n def is_non_empty(value: str) -> bool:\n     return bool(value.strip())\n+\n+\n+def is_valid_port(port: int) -> bool:\n+    return 1 <= port <= 65535\n--- a/tests/test_validator.py\n+++ b/tests/test_validator.py\n@@ -1,5 +1,9 @@\n-from validator import is_non_empty\n+from validator import is_non_empty, is_valid_port\n \n \n def test_is_non_empty():\n     assert is_non_empty(\"ok\") is True\n+\n+\n+def test_is_valid_port():\n+    assert is_valid_port(8080) is True\n",
+      "llm_calls": 9,
+      "llm_usage": {
+        "input": 36952,
+        "output": 395,
+        "total": 37347
+      },
+      "tools_used": [
+        "list_dir",
+        "read_file",
+        "search_code"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_missing_test.jsonl"
+    },
+    "uc06_convention_violation": {
+      "case_id": "uc06_convention_violation",
+      "run_id": "uc06_convention_violation-f279f7b6",
+      "duration_seconds": 20.81,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "`except:` trong `format_name` nuốt cả `KeyboardInterrupt` và `SystemExit`. Bỏ khối `try/except`.",
+        "findings": [
+          {
+            "file": "formatter.py",
+            "line": 4,
+            "end_line": null,
+            "severity": "high",
+            "rule": "convention",
+            "title": "`except:` nuốt ngoại lệ hệ thống",
+            "message": "`format_name` bắt cả `KeyboardInterrupt` và `SystemExit`, trả chuỗi rỗng thay vì để ngoại lệ lan truyền.",
+            "suggestion": "Bỏ khối `try/except`; giữ `return name.strip().title()`.",
+            "evidence": "except:"
+          }
+        ],
+        "checked_files": [
+          "formatter.py",
+          "tests/test_formatter.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "`except:` trong `format_name` nuốt cả `KeyboardInterrupt` và `SystemExit`. Bỏ khối `try/except`.",
+          "findings": [
+            {
+              "file": "formatter.py",
+              "line": 4,
+              "end_line": null,
+              "severity": "high",
+              "rule": "convention",
+              "title": "`except:` nuốt ngoại lệ hệ thống",
+              "message": "`format_name` bắt cả `KeyboardInterrupt` và `SystemExit`, trả chuỗi rỗng thay vì để ngoại lệ lan truyền.",
+              "suggestion": "Bỏ khối `try/except`; giữ `return name.strip().title()`.",
+              "evidence": "except:"
+            }
+          ],
+          "checked_files": [
+            "formatter.py",
+            "tests/test_formatter.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Diff giữ nguyên kết quả với đầu vào `str`, kể cả chuỗi rỗng. Đã có unit test cho thao tác chuẩn hóa tên. Không phát hiện lỗi cần sửa.",
+          "findings": [],
+          "checked_files": [
+            "formatter.py",
+            "tests/test_formatter.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Diff giữ nguyên kết quả với đầu vào `str`, kể cả chuỗi rỗng. Đã có unit test cho thao tác chuẩn hóa tên. Không phát hiện lỗi cần sửa.",
+      "final_diff": "--- a/formatter.py\n+++ b/formatter.py\n@@ -1,2 +1,2 @@\n def format_name(name: str) -> str:\n-    return name.strip().title()\n+    return name.strip().title() if name else \"\"\n",
+      "llm_calls": 8,
+      "llm_usage": {
+        "input": 32350,
+        "output": 387,
+        "total": 32737
+      },
+      "tools_used": [
+        "list_dir",
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_convention_violation.jsonl"
+    },
+    "uc06_revision_limit_escalation": {
+      "case_id": "uc06_revision_limit_escalation",
+      "run_id": "uc06_revision_limit_escalation-08ad4905",
+      "duration_seconds": 33.286,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff đảo dấu tiền thuế, trái với kỳ vọng của unit test hiện có.",
+        "findings": [
+          {
+            "file": "tax.py",
+            "line": 2,
+            "end_line": null,
+            "severity": "high",
+            "rule": "logic",
+            "title": "Tiền thuế bị đảo dấu",
+            "message": "Với đầu vào 100.0, diff trả -10.0; tests/test_tax.py:5 yêu cầu 10.0.",
+            "suggestion": "Khôi phục hệ số `0.1`.",
+            "evidence": "return round(amount * -0.1, 2)"
+          }
+        ],
+        "checked_files": [
+          "tax.py",
+          "tests/test_tax.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff đảo dấu tiền thuế, trái với kỳ vọng của unit test hiện có.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "title": "Tiền thuế bị đảo dấu",
+              "message": "Với đầu vào 100.0, diff trả -10.0; tests/test_tax.py:5 yêu cầu 10.0.",
+              "suggestion": "Khôi phục hệ số `0.1`.",
+              "evidence": "return round(amount * -0.1, 2)"
+            }
+          ],
+          "checked_files": [
+            "tax.py",
+            "tests/test_tax.py"
+          ]
+        },
+        {
+          "verdict": "request_changes",
+          "summary": "tax.py:2 — Lỗi logic mức cao: diff đổi thuế suất từ 10% thành -20%. Với 100.0, hàm sẽ trả -20.0 thay vì 10.0 như test yêu cầu. Đề xuất giữ hệ số `0.1`. Tệp hiện tại vẫn dùng `0.1`; nhận định áp dụng cho diff.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "title": "Thuế suất âm làm sai kết quả",
+              "message": "Với đầu vào 100.0, dòng mới trả -20.0 thay vì 10.0 như `test_compute_tax` yêu cầu.",
+              "suggestion": "Giữ hệ số `0.1` để bảo toàn thuế suất 10%.",
+              "evidence": "return round(amount * -0.2, 2)"
+            }
+          ],
+          "checked_files": [
+            "tax.py",
+            "tests/test_tax.py"
+          ]
+        },
+        {
+          "verdict": "request_changes",
+          "summary": "Diff đổi thuế suất từ 10% thành -30%, trái với unit test hiện có.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "title": "Thuế suất âm làm sai kết quả",
+              "message": "Theo diff, compute_tax(100.0) trả -30.0 thay vì 10.0 như tests/test_tax.py:5 yêu cầu.",
+              "suggestion": "Giữ hệ số 0.1.",
+              "evidence": "return round(amount * -0.3, 2)"
+            }
+          ],
+          "checked_files": [
+            "tax.py",
+            "tests/test_tax.py"
+          ]
+        }
+      ],
+      "review_rounds": 3,
+      "revisions_used": 2,
+      "final_status": "awaiting_review_decision",
+      "final_message": "Cần người dùng quyết định về các finding còn lại.\ntax.py:2 [high] Theo diff, compute_tax(100.0) trả -30.0 thay vì 10.0 như tests/test_tax.py:5 yêu cầu. Giữ hệ số 0.1.",
+      "final_diff": "",
+      "llm_calls": 13,
+      "llm_usage": {
+        "input": 52896,
+        "output": 806,
+        "total": 53702
+      },
+      "tools_used": [
+        "list_dir",
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_revision_limit_escalation.jsonl"
+    }
+  }
+}

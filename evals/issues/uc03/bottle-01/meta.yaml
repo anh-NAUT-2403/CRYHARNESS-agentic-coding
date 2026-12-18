@@ -1,0 +1,6 @@
+id: bottle-01
+repo: bottle
+kind: single_file
+expect: fix
+files:
+  - bottle.py

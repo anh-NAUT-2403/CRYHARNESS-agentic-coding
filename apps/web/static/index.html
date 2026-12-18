@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141414" />
+    <title>Harness · Coding Agent</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/theme.css" />
+    <script src="/static/app.js" defer></script>
+    <script src="/static/insights.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <button id="toggle-projects" class="icon-btn" type="button" aria-controls="projects-panel" aria-expanded="false" title="Thu gọn / mở thanh bên" aria-label="Thu gọn hoặc mở thanh bên">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9.5 4.5v15" /></svg>
+      </button>
+      <nav id="projects-panel" class="projects-panel" aria-labelledby="projects-title">
+        <div class="side-top">
+          <span class="app-name">Coding Agent</span>
+        </div>
+        <button id="new-chat" class="new-session" type="button" disabled>
+          <span aria-hidden="true">⊕</span> Phiên mới
+        </button>
+        <div class="side-nav" role="tablist" aria-label="Màn hình">
+          <button type="button" class="side-link" data-view="chat" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z" /></svg>Phiên làm việc
+          </button>
+          <button type="button" class="side-link" data-view="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V10m7 9V5m7 14v-6" /></svg>Dashboard eval
+          </button>
+          <button type="button" class="side-link" data-view="traces">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 4 0 3-7 4 14 3-7h4" /></svg>Trace &amp; Audit
+          </button>
+        </div>
+        <div class="panel-header side-section">
+          <h2 id="projects-title">Workspaces</h2>
+          <button id="open-project" class="icon-btn" type="button" title="Mở thư mục dự án" aria-label="Mở thư mục dự án">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" /><path d="M12 11v5m-2.5-2.5h5" /></svg>
+          </button>
+        </div>
+        <div id="project-list" class="project-list"></div>
+        <p id="storage-notice" class="notice" role="status" hidden></p>
+      </nav>
+      <div
+        id="resizer-left"
+        class="panel-resizer"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Kéo giãn khung Dự án và Cuộc chat"
+        tabindex="0"
+      ></div>
+      <section class="chat-panel" aria-labelledby="chat-title">
+        <div class="panel-header">
+          <h1 id="chat-title">Cuộc chat</h1>
+          <div class="chat-actions">
+            <button id="open-log-triage" type="button" disabled>Phân tích log · UC8</button>
+            <button id="open-unit-tests" type="button" disabled>Sinh unit test · UC7</button>
+          </div>
+        </div>
+        <div
+          id="messages"
+          class="messages"
+          role="log"
+          aria-live="polite"
+          aria-label="Cuộc trò chuyện với agent"
+        >
+          <div id="empty-chat" class="empty-chat">
+            <span class="empty-icon" aria-hidden="true">⌘</span>
+            <p>Mở một workspace để bắt đầu.</p>
+          </div>
+        </div>
+        <section id="approval-dock" class="approval-dock" aria-label="Yêu cầu phê duyệt UC5" hidden></section>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="message"
+            >Nội dung issue hoặc câu trả lời bổ sung</label
+          >
+          <div class="composer-box">
+            <div id="context-attachments" class="context-attachments" hidden></div>
+            <textarea
+              id="message"
+              rows="3"
+              maxlength="12000"
+              placeholder="Mô tả việc bạn muốn làm hoặc đặt câu hỏi…"
+              required
+              disabled
+            ></textarea>
+            <div class="composer-toolbar">
+              <div class="context-add-wrap">
+                <button
+                  id="add-context-btn"
+                  class="context-add-btn"
+                  type="button"
+                  title="Thêm ngữ cảnh"
+                  data-tooltip="Thêm ngữ cảnh"
+                  aria-label="Thêm ngữ cảnh"
+                  disabled
+                >
+                  <span aria-hidden="true">＋</span>
+                </button>
+                <input
+                  id="context-file-input"
+                  type="file"
+                  multiple
+                  accept=".md,.markdown,.txt,.rst,.docx,.html,.htm,.csv,.tsv,.log,.py,.pyi,.js,.mjs,.cjs,.ts,.tsx,.jsx,.java,.c,.h,.cpp,.hpp,.cs,.go,.rs,.rb,.php,.sql,.sh,.ps1,.bat,.css,.scss,.json,.yaml,.yml,.toml,.ini,.cfg,.xml"
+                  hidden
+                />
+              </div>
+              <span class="composer-pill" title="Workspace đang mở">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" /></svg>
+                <span id="repository">Chưa mở dự án</span>
+              </span>
+              <span id="context-sent-badge" class="context-sent-badge" hidden></span>
+              <span id="model" class="composer-model">LLM</span>
+              <button id="send" type="submit" aria-label="Gửi tin nhắn" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 19V5m-6 6 6-6 6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <p id="notice" class="notice" role="status">Đang kết nối…</p>
+        </form>
+      </section>
+      <div
+        id="resizer-right"
+        class="panel-resizer"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Kéo giãn khung Cuộc chat và Trace"
+        tabindex="0"
+      ></div>
+      <aside class="trace-panel" aria-labelledby="trace-title">
+        <div class="panel-header trace-header">
+          <h2 id="trace-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m3 12 4 0 3-7 4 14 3-7h4" />
+            </svg>
+            Trace
+          </h2>
+          <span id="trace-status" role="status">Chưa chạy</span>
+        </div>
+        <div id="fix-progress" class="fix-progress" role="status" hidden>
+          <strong id="fix-stage">UC3 · Chuẩn bị</strong>
+          <span id="fix-budget"></span>
+        </div>
+        <div class="execution-tabs" role="tablist" aria-label="Chi tiết thực thi">
+          <button id="trace-tab" type="button" role="tab" aria-selected="true" aria-controls="trace-pane">Trace</button>
+          <button id="results-tab" type="button" role="tab" aria-selected="false" aria-controls="results-pane">Kết quả</button>
+          <button id="context-tab" type="button" role="tab" aria-selected="false" aria-controls="context-pane">Token &amp; Ngữ cảnh</button>
+        </div>
+        <div id="trace-pane" class="trace-pane" role="tabpanel" aria-labelledby="trace-tab">
+          <ol id="trace-list" class="trace-list">
+            <li class="trace-empty">Chưa có hoạt động.</li>
+          </ol>
+          <div id="run-info" class="run-info" hidden></div>
+        </div>
+        <div id="results-pane" class="fix-results" role="tabpanel" aria-labelledby="results-tab" hidden>
+          <p class="result-empty">Chọn một tác vụ để xem kết quả và yêu cầu duyệt.</p>
+        </div>
+        <div id="context-pane" class="context-pane" role="tabpanel" aria-labelledby="context-tab" hidden>
+          <p id="context-empty" class="trace-empty">Mở thư mục dự án để xem mức dùng token và ngữ cảnh.</p>
+          <div id="context-split" class="context-split" hidden>
+            <details id="context-meter" class="context-meter" open>
+              <summary>
+                <span>Ngữ cảnh</span>
+                <strong id="context-input"></strong>
+              </summary>
+              <div class="context-meter-body">
+                <div class="context-usage-head">
+                  <strong id="context-call"></strong>
+                  <span id="context-window"></span>
+                </div>
+                <div id="context-bar" class="context-bar" aria-hidden="true"></div>
+                <dl id="context-sources" class="context-sources"></dl>
+                <button id="open-context" class="context-open" type="button">Xem nội dung ngữ cảnh</button>
+              </div>
+            </details>
+            <section id="loop-meter" class="loop-meter" aria-labelledby="loop-title">
+              <header class="loop-header">
+                <span id="loop-title">Mức tải 1 Loop</span>
+              </header>
+              <div class="loop-cup-wrap">
+                <div id="loop-cup" class="loop-cup" role="img" aria-label="Mức sử dụng ngân sách vòng lặp">
+                  <div class="loop-cup-rim"></div>
+                  <div class="loop-cup-glass">
+                    <div id="loop-liquid" class="loop-liquid"></div>
+                    <span class="loop-cup-glare" aria-hidden="true"></span>
+                    <strong id="loop-pct" class="loop-pct">0%</strong>
+                  </div>
+                </div>
+                <p id="loop-stage" class="loop-stage">Sẵn sàng</p>
+                <p id="loop-note" class="loop-note">Đầy ly khi chạm ngưỡng loop</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </aside>
+      <section id="insights-view" class="insights-view" aria-live="polite" hidden>
+        <div id="dashboard-view" class="insight-page" hidden></div>
+        <div id="traces-view" class="insight-page" hidden></div>
+      </section>
+    </main>
+    <dialog id="folder-picker" aria-labelledby="folder-title">
+      <div id="folder-drag" class="panel-header">
+        <h2 id="folder-title">Mở thư mục dự án</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="Đóng hộp chọn thư mục">Đóng</button>
+        </form>
+      </div>
+      <div class="folder-body">
+        <div class="folder-toolbar">
+          <button id="folder-up" type="button" disabled>↑ Thư mục cha</button>
+          <button id="folder-home" type="button" disabled>Thư mục cá nhân</button>
+        </div>
+        <p class="folder-location"><bdi id="folder-location" dir="ltr"></bdi></p>
+        <ul id="folder-list" aria-label="Thư mục con"></ul>
+        <p id="folder-status" class="notice" role="status"></p>
+        <div class="folder-footer">
+          <button id="folder-native" type="button">Duyệt bằng hệ điều hành</button>
+          <button id="choose-folder" type="button" disabled>Chọn thư mục này</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="context-dialog" aria-labelledby="context-title">
+      <div class="panel-header">
+        <h2 id="context-title">Nội dung ngữ cảnh</h2>
+        <form method="dialog"><button type="submit">Đóng</button></form>
+      </div>
+      <div id="context-inspector" class="context-inspector">
+        <details class="context-request">
+          <summary>Đầu vào lần gọi model gần nhất đã ghi nhận</summary>
+          <div id="context-request"></div>
+        </details>
+        <section aria-labelledby="context-history-title">
+          <h3 id="context-history-title">Hội thoại cho lượt tiếp theo</h3>
+          <div id="context-history"></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="unit-test-dialog" aria-labelledby="unit-test-title">
+      <div class="panel-header">
+        <h2 id="unit-test-title">Sinh unit test · UC7</h2>
+        <form method="dialog"><button type="submit">Đóng</button></form>
+      </div>
+      <form id="unit-test-form" class="task-form">
+        <label for="test-module">Tệp Python trong dự án</label>
+        <div class="module-picker-row">
+          <input id="test-module" type="text" required maxlength="4096" placeholder="src/module.py" />
+          <button id="pick-test-module" type="button" class="module-pick-btn">Chọn tệp…</button>
+        </div>
+        <p id="test-module-error" class="notice" role="status" hidden></p>
+        <label for="test-contract">Hành vi mong đợi <span class="result-meta">(tùy chọn)</span></label>
+        <textarea id="test-contract" rows="3" maxlength="6000"></textarea>
+        <button class="result-action" type="submit">Sinh test và đo coverage</button>
+      </form>
+    </dialog>
+    <dialog id="log-triage-dialog" aria-labelledby="log-triage-title">
+      <div class="panel-header">
+        <h2 id="log-triage-title">Phân tích log lỗi CI / pytest · UC8</h2>
+        <form method="dialog"><button type="submit">Đóng</button></form>
+      </div>
+      <form id="log-triage-form" class="task-form">
+        <label for="log-triage-input">Dán log lỗi CI hoặc đầu ra pytest</label>
+        <textarea id="log-triage-input" rows="10" required maxlength="500000" placeholder="FAILED tests/... - AssertionError: ..."></textarea>
+        <button class="result-action" type="submit">Phân tích log lỗi</button>
+      </form>
+    </dialog>
+  </body>
+</html>

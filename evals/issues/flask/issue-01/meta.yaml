@@ -1,0 +1,19 @@
+id: "flask-01"
+repo: "pallets/flask"
+difficulty: "medium"
+level: "Trung bình"
+target_files:
+  - "src/flask/blueprints.py"
+  - "src/flask/scaffold.py"
+test_command: "pytest tests/test_blueprints.py -k test_nested_blueprint_prefix"
+hidden_test_command: "pytest evals/issues/flask/issue-01/hidden_tests/"
+timeout_seconds: 180
+max_tokens_budget: 35000
+expected_patch_max_lines: 40
+allowed_tools:
+  - "read_file"
+  - "search_code"
+  - "apply_patch"
+  - "run_tests"
+
+

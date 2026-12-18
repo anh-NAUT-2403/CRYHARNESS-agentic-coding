@@ -1,0 +1,76 @@
+uc_id: uc04
+title: "UC-04: Feature implementation, checkpoint and resume"
+description: "Evaluate end-to-end implementation, controlled interruption, resume, compaction and repository memory."
+success_threshold:
+  acceptance_features: 2
+  acceptance_feature_ratio: 0.6666666666666666
+  resume_cases: 2
+  compaction_cases: 1
+  memory_cases: 1
+  regression_pass_rate: 1.0
+
+cases:
+  - id: uc04_feature01_end_to_end
+    title: "Run a feature from start to finish"
+    feature_id: feature-01
+    scenario: end_to_end
+    plan_steps: 4
+    expected:
+      controlled_stops: 0
+      resumes: 0
+      compaction: false
+      memory: false
+
+  - id: uc04_feature02_resume_once
+    title: "Resume after step two"
+    feature_id: feature-02
+    scenario: resume_once
+    plan_steps: 4
+    stop_after_steps: [2]
+    expected:
+      controlled_stops: 1
+      resumes: 1
+      compaction: false
+      memory: false
+
+  - id: uc04_feature03_resume_twice
+    title: "Interrupt and resume twice"
+    feature_id: feature-03
+    scenario: resume_twice
+    plan_steps: 4
+    stop_after_steps: [1, 2]
+    expected:
+      controlled_stops: 2
+      resumes: 2
+      compaction: false
+      memory: false
+
+  - id: uc04_compaction_history
+    title: "Compact an over-limit task history"
+    feature_id: feature-01
+    scenario: compaction
+    plan_steps: 4
+    compaction_policy:
+      max_steps: 10
+      max_history_entries: 1
+      max_chars: 24000
+    expected:
+      controlled_stops: 0
+      resumes: 0
+      compaction: true
+      memory: false
+
+  - id: uc04_repo_memory
+    title: "Load repository memory for a new task"
+    feature_id: feature-03
+    scenario: repo_memory
+    plan_steps: 4
+    memory:
+      key: greeting-punctuation
+      category: architecture
+      convention: "New greetings end with an exclamation mark."
+    expected:
+      controlled_stops: 0
+      resumes: 0
+      compaction: false
+      memory: true

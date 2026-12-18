@@ -1,0 +1,3 @@
+id: feature-02
+title: "Parse boolean configuration values"
+acceptance_test: "test_acceptance.py"

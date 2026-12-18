@@ -1,0 +1,36 @@
+bool_values.py: |
+  TRUE_VALUES = frozenset({"true", "1", "yes", "on"})
+  FALSE_VALUES = frozenset({"false", "0", "no", "off"})
+parsing.py: |
+  from bool_values import FALSE_VALUES, TRUE_VALUES
+
+
+  def parse_integer(value):
+      return int(value)
+
+
+  def parse_bool(value):
+      if isinstance(value, bool):
+          return value
+      if not isinstance(value, str):
+          raise ValueError("expected a boolean or string")
+      normalized = value.strip().lower()
+      if normalized in TRUE_VALUES:
+          return True
+      if normalized in FALSE_VALUES:
+          return False
+      raise ValueError(f"invalid boolean value: {value!r}")
+config_cli.py: |
+  from parsing import parse_bool
+
+
+  def format_bool(value):
+      return "true" if parse_bool(value) else "false"
+tests/test_feature.py: |
+  from config_cli import format_bool
+  from parsing import parse_bool
+
+
+  def test_bool_api_and_cli():
+      assert parse_bool(" YES ") is True
+      assert format_bool(" OFF ") == "false"

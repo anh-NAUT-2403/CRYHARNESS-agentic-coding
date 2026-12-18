@@ -1,0 +1,6 @@
+# Skill đã được duyệt. Sửa SKILL.md xong phải review rồi chạy: python -m harness.skills lock
+skills:
+  bug-fix: 178bbfc4081cc1d80268497dcb21bd1d33692a0fe2728a83f561261169943803
+  bug-triage: 73268ef3a0c89b1ea635358929ef57b12656d125b15644c015d4cc46ab93213d
+  code-review: 08f35842a48c486689c75e9c815f25dca34be22b714ad97a2872b04dc3e2648e
+  unit-test-generation: e771d63e11459239a4bef44c32afb5fbb707aba20fb164530664bdc89c71f2df

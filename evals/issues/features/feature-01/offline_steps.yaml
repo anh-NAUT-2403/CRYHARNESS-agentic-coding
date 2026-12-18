@@ -1,0 +1,30 @@
+math_bounds.py: |
+  def clamp_to_interval(value, minimum, maximum):
+      if minimum > maximum:
+          raise ValueError("minimum must not exceed maximum")
+      return min(max(value, minimum), maximum)
+math_utils.py: |
+  from math_bounds import clamp_to_interval
+
+
+  def add(left, right):
+      return left + right
+
+
+  def clamp(value, minimum, maximum):
+      return clamp_to_interval(value, minimum, maximum)
+math_cli.py: |
+  from math_utils import clamp
+
+
+  def format_clamp(arguments):
+      value, minimum, maximum = map(float, arguments)
+      return str(clamp(value, minimum, maximum))
+tests/test_feature.py: |
+  from math_cli import format_clamp
+  from math_utils import clamp
+
+
+  def test_clamp_api_and_cli():
+      assert clamp(12, 0, 10) == 10
+      assert format_clamp(["12", "0", "10"]) == "10.0"

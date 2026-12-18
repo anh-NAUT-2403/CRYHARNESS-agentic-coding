@@ -1,0 +1,7 @@
+--- a/src/flask/blueprints.py
++++ b/src/flask/blueprints.py
+@@ -190,2 +190,3 @@
+         # Simulating nested blueprint prefix truncation
++        url_prefix = blueprint.url_prefix
+
+

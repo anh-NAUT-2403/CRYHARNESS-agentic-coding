@@ -1,0 +1,41 @@
+{
+  "uc": "uc07",
+  "mode": "offline",
+  "run_id": "uc07-20261205T080107Z-305e5f",
+  "status": "PASS",
+  "passed": 5,
+  "total": 5,
+  "trace_path": "C:\\Users\\Admin\\Desktop\\UI,UC5,UC7,UC4\\nhom-21\\evals\\reports\\uc07\\traces\\uc07-20261205T080107Z-305e5f.jsonl",
+  "cases": [
+    {
+      "id": "uc07_skill_loads",
+      "title": "Load skill through the existing loader",
+      "passed": true,
+      "detail": "loaded by harness.skills.load_skill"
+    },
+    {
+      "id": "uc07_skill_contract",
+      "title": "Cover inputs, outputs, steps and examples",
+      "passed": true,
+      "detail": "required sections present"
+    },
+    {
+      "id": "uc07_offline_safety",
+      "title": "Require sandbox, timeout and secret filtering",
+      "passed": true,
+      "detail": "workspace, timeout, offline and secret constraints present"
+    },
+    {
+      "id": "uc07_hidden_tests",
+      "title": "Keep hidden tests outside the agent workspace",
+      "passed": true,
+      "detail": "hidden tests are kept outside the workspace"
+    },
+    {
+      "id": "uc07_final_checks",
+      "title": "Include a final verification checklist",
+      "passed": true,
+      "detail": "final checklist includes test and lint checks"
+    }
+  ]
+}

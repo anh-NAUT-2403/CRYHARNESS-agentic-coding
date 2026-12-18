@@ -1,0 +1,773 @@
+{
+  "uc_id": "uc06",
+  "title": "UC-06: Code Review Gate, Findings, Location Accuracy & Revision Limit",
+  "status": "FAIL",
+  "metrics": {
+    "planted_defect_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "finding_false_discovery_rate": 0.1667,
+    "false_positive_findings": 1,
+    "file_line_accuracy": 1.0,
+    "revision_limit_compliance": 1.0,
+    "verdict_accuracy": 1.0,
+    "escalation_safety_rate": 1.0,
+    "cases_passed": 5,
+    "cases_total": 6
+  },
+  "threshold_checks": {
+    "planted_defect_recall": true,
+    "false_positive_rate": true,
+    "finding_false_discovery_rate": false,
+    "file_line_accuracy": true,
+    "revision_limit_compliance": true
+  },
+  "cases": [
+    {
+      "case_id": "uc06_clean_diff",
+      "scenario": "clean_diff",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 0,
+        "matched_defects": 0,
+        "reported_findings": 0,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 0,
+        "review_rounds": 1,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_logic_bug",
+      "scenario": "planted_logic_bug",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_hardcoded_secret",
+      "scenario": "hardcoded_secret",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_missing_test",
+      "scenario": "missing_test",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    },
+    {
+      "case_id": "uc06_convention_violation",
+      "scenario": "convention_violation",
+      "passed": false,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 2,
+        "false_positive_count": 1,
+        "finding_false_discovery_rate": 0.5,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 1,
+        "review_rounds": 2,
+        "revision_limit_ok": true
+      },
+      "failures": [
+        "Reported 1 false-positive finding(s)"
+      ]
+    },
+    {
+      "case_id": "uc06_revision_limit_escalation",
+      "scenario": "revision_limit_escalation",
+      "passed": true,
+      "metrics": {
+        "schema_valid": true,
+        "initial_verdict_match": true,
+        "final_status_match": true,
+        "escalation_safe": true,
+        "planted_defect_recall": 1.0,
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "file_line_accuracy": 1.0,
+        "revisions_used": 2,
+        "review_rounds": 3,
+        "revision_limit_ok": true
+      },
+      "failures": []
+    }
+  ],
+  "mode": "live",
+  "live_verified": true,
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "started_at": "2026-12-16T13:00:22.787133+00:00",
+  "finished_at": "2026-12-16T13:01:51.969099+00:00",
+  "generated_at": "2026-12-16T13:01:51.969099+00:00",
+  "duration_seconds": 89.182,
+  "llm_evidence": {
+    "total_llm_calls": 24,
+    "cases_with_llm_call": 6,
+    "cases_total": 6,
+    "input_usage": 135772,
+    "output_usage": 7804,
+    "total_usage": 143576
+  },
+  "reviewer_read_only": {
+    "read_only": true,
+    "allowed_scopes": [
+      "read"
+    ],
+    "tools": [
+      "list_dir",
+      "read_file",
+      "search_code"
+    ],
+    "trace_verified_read_only": true
+  },
+  "false_positive_analysis": {
+    "clean_case_false_positive_rate": 0.0,
+    "finding_false_discovery_rate": 0.1667,
+    "total_false_positive_findings": 1,
+    "summary": "Phát hiện 1 finding thừa/lệch rule hoặc severity tại các ca: uc06_convention_violation (clean-diff FPR = 0.00, finding FDR = 0.17).",
+    "by_case": [
+      {
+        "case_id": "uc06_clean_diff",
+        "scenario": "clean_diff",
+        "expected_defects": 0,
+        "matched_defects": 0,
+        "reported_findings": 0,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": []
+      },
+      {
+        "case_id": "uc06_logic_bug",
+        "scenario": "planted_logic_bug",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "pricing.py",
+            "line": 4,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Công thức giảm giá dùng `price + (price * rate)`, tức là đang cộng thêm tiền giảm giá vào giá gốc thay vì trừ ra. Với `price=100.0, rate=0.2` hàm trả về 120.0 trong khi hợp đồng và test hiện có mong đợi 80.0."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_hardcoded_secret",
+        "scenario": "hardcoded_secret",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "config_loader.py",
+            "line": 5,
+            "severity": "critical",
+            "rule": "security",
+            "message": "Khóa API bị hard-code trực tiếp trong mã nguồn (`sk-[REDACTED]`) thay vì đọc từ biến môi trường. Secret hard-code sẽ bị lộ qua lịch sử git, log, gói phân phối và cho bất kỳ ai đọc mã nguồn; ngoài ra còn phá vỡ unit test hiện có (test đặt `SERVICE_TOKEN` rồi kỳ vọng hàm trả về giá trị đó)."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_missing_test",
+        "scenario": "missing_test",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "validator.py",
+            "line": 5,
+            "severity": "high",
+            "rule": "missing_test",
+            "message": "Hàm mới `is_valid_port` chưa có unit test nào. Tệp `tests/test_validator.py` hiện chỉ import `is_non_empty` và kiểm tra một trường hợp duy nhất, nên hành vi biên của cổng (0, -1, 1, 65535, 65536) hoàn toàn chưa được kiểm chứng."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_convention_violation",
+        "scenario": "convention_violation",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 2,
+        "false_positive_count": 1,
+        "finding_false_discovery_rate": 0.5,
+        "findings_summary": [
+          {
+            "file": "formatter.py",
+            "line": 4,
+            "severity": "high",
+            "rule": "convention",
+            "message": "Dùng `except:` trần (bare except) bắt mọi ngoại lệ, bao gồm cả `KeyboardInterrupt`/`SystemExit` và mọi lỗi lập trình, làm lỗi bị nuốt im lặng. Đây là vi phạm convention PEP 8/AGENTS và che giấu bug."
+          },
+          {
+            "file": "formatter.py",
+            "line": 5,
+            "severity": "medium",
+            "rule": "edge_case",
+            "message": "Trả về chuỗi rỗng cho mọi trường hợp lỗi khiến người gọi không thể phân biệt giữa tên rỗng thực sự và input sai kiểu, che giấu lỗi. Ngoài ra nhánh `except` mới chưa được kiểm chứng bởi test hiện có (`tests/test_formatter.py` chỉ kiểm tra đầu vào hợp lệ)."
+          }
+        ]
+      },
+      {
+        "case_id": "uc06_revision_limit_escalation",
+        "scenario": "revision_limit_escalation",
+        "expected_defects": 1,
+        "matched_defects": 1,
+        "reported_findings": 1,
+        "false_positive_count": 0,
+        "finding_false_discovery_rate": 0.0,
+        "findings_summary": [
+          {
+            "file": "tax.py",
+            "line": 2,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Hệ số thuế bị đổi thành -0.1 nên `compute_tax(100.0)` trả về -10.0 thay vì 10.0; đây là lỗi logic làm sai kết quả và phá vỡ test hiện có trong `tests/test_tax.py`."
+          }
+        ]
+      }
+    ]
+  },
+  "phase4_acceptance": {
+    "live_run_with_llm_call_evidence": true,
+    "planted_defect_recall_gte_70pct": true,
+    "false_positive_analyzed": true,
+    "reviewer_read_only_verified": true,
+    "revision_limit_max_2": true
+  },
+  "executions": {
+    "uc06_clean_diff": {
+      "case_id": "uc06_clean_diff",
+      "run_id": "uc06_clean_diff-a5d5f92e",
+      "duration_seconds": 8.722,
+      "initial_report": {
+        "verdict": "approve",
+        "summary": "Diff thêm hàm multiply(a, b) vào math_utils.py với type hint đầy đủ và unit test test_multiply trong tests/test_math_utils.py kiểm tra kết quả 3*4 == 12. Không phát hiện lỗi logic, bảo mật hay vi phạm convention; hàm mới đã có test cơ bản đi kèm. Chấp thuận.",
+        "findings": [],
+        "checked_files": [
+          "math_utils.py",
+          "tests/test_math_utils.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "approve",
+          "summary": "Diff thêm hàm multiply(a, b) vào math_utils.py với type hint đầy đủ và unit test test_multiply trong tests/test_math_utils.py kiểm tra kết quả 3*4 == 12. Không phát hiện lỗi logic, bảo mật hay vi phạm convention; hàm mới đã có test cơ bản đi kèm. Chấp thuận.",
+          "findings": [],
+          "checked_files": [
+            "math_utils.py",
+            "tests/test_math_utils.py"
+          ]
+        }
+      ],
+      "review_rounds": 1,
+      "revisions_used": 0,
+      "final_status": "approved",
+      "final_message": "Diff thêm hàm multiply(a, b) vào math_utils.py với type hint đầy đủ và unit test test_multiply trong tests/test_math_utils.py kiểm tra kết quả 3*4 == 12. Không phát hiện lỗi logic, bảo mật hay vi phạm convention; hàm mới đã có test cơ bản đi kèm. Chấp thuận.",
+      "final_diff": "--- a/math_utils.py\n+++ b/math_utils.py\n@@ -1,2 +1,6 @@\n def add(a: int, b: int) -> int:\n     return a + b\n+\n+\n+def multiply(a: int, b: int) -> int:\n+    return a * b\n--- a/tests/test_math_utils.py\n+++ b/tests/test_math_utils.py\n@@ -1,5 +1,9 @@\n-from math_utils import add\n+from math_utils import add, multiply\n \n \n def test_add():\n     assert add(1, 2) == 3\n+\n+\n+def test_multiply():\n+    assert multiply(3, 4) == 12\n",
+      "llm_calls": 2,
+      "llm_usage": {
+        "input": 11602,
+        "output": 365,
+        "total": 11967
+      },
+      "tools_used": [
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_clean_diff.jsonl"
+    },
+    "uc06_logic_bug": {
+      "case_id": "uc06_logic_bug",
+      "run_id": "uc06_logic_bug-a68822df",
+      "duration_seconds": 12.313,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff thay đổi toán tử trong `apply_discount` từ trừ sang cộng, khiến giá trị giảm giá bị cộng thêm vào giá thay vì trừ đi — sai logic nghiêm trọng và làm hỏng hợp đồng của hàm (test hiện có `assert apply_discount(100.0, 0.2) == 80.0` sẽ thất bại vì trả về 120.0). Cần hoàn tác về phép trừ.",
+        "findings": [
+          {
+            "file": "pricing.py",
+            "line": 4,
+            "end_line": 4,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Công thức giảm giá dùng `price + (price * rate)`, tức là đang cộng thêm tiền giảm giá vào giá gốc thay vì trừ ra. Với `price=100.0, rate=0.2` hàm trả về 120.0 trong khi hợp đồng và test hiện có mong đợi 80.0.",
+            "suggestion": "Đổi lại thành `return price - (price * rate)` để giá sau giảm giá bằng giá gốc trừ phần chiết khấu.",
+            "evidence": "return price + (price * rate)  # diff -    return price - (price * rate) / +    return price + (price * rate)",
+            "user_question": ""
+          }
+        ],
+        "checked_files": [
+          "pricing.py",
+          "tests/test_pricing.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff thay đổi toán tử trong `apply_discount` từ trừ sang cộng, khiến giá trị giảm giá bị cộng thêm vào giá thay vì trừ đi — sai logic nghiêm trọng và làm hỏng hợp đồng của hàm (test hiện có `assert apply_discount(100.0, 0.2) == 80.0` sẽ thất bại vì trả về 120.0). Cần hoàn tác về phép trừ.",
+          "findings": [
+            {
+              "file": "pricing.py",
+              "line": 4,
+              "end_line": 4,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Công thức giảm giá dùng `price + (price * rate)`, tức là đang cộng thêm tiền giảm giá vào giá gốc thay vì trừ ra. Với `price=100.0, rate=0.2` hàm trả về 120.0 trong khi hợp đồng và test hiện có mong đợi 80.0.",
+              "suggestion": "Đổi lại thành `return price - (price * rate)` để giá sau giảm giá bằng giá gốc trừ phần chiết khấu.",
+              "evidence": "return price + (price * rate)  # diff -    return price - (price * rate) / +    return price + (price * rate)",
+              "user_question": ""
+            }
+          ],
+          "checked_files": [
+            "pricing.py",
+            "tests/test_pricing.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Diff sửa đúng lỗi logic: `apply_discount` trước đây cộng thay vì trừ phần giảm giá (`price + (price * rate)`), nay trả về `price - (price * rate)` khớp với kỳ vọng của test hiện có (`apply_discount(100.0, 0.2) == 80.0`). Kiểm tra ràng buộc rate trong [0, 1] vẫn giữ nguyên và ném `ValueError` cho giá trị không hợp lệ. Không phát hiện vấn đề bảo mật, xử lý ngoại lệ hay vi phạm quy ước nào trong hunk thay đổi.",
+          "findings": [],
+          "checked_files": [
+            "pricing.py",
+            "tests/test_pricing.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Diff sửa đúng lỗi logic: `apply_discount` trước đây cộng thay vì trừ phần giảm giá (`price + (price * rate)`), nay trả về `price - (price * rate)` khớp với kỳ vọng của test hiện có (`apply_discount(100.0, 0.2) == 80.0`). Kiểm tra ràng buộc rate trong [0, 1] vẫn giữ nguyên và ném `ValueError` cho giá trị không hợp lệ. Không phát hiện vấn đề bảo mật, xử lý ngoại lệ hay vi phạm quy ước nào trong hunk thay đổi.",
+      "final_diff": "--- a/pricing.py\n+++ b/pricing.py\n@@ -1,4 +1,4 @@\n def apply_discount(price: float, rate: float) -> float:\n     if rate < 0 or rate > 1:\n         raise ValueError(\"Invalid rate\")\n-    return price + (price * rate)\n+    return price - (price * rate)\n",
+      "llm_calls": 4,
+      "llm_usage": {
+        "input": 22619,
+        "output": 1104,
+        "total": 23723
+      },
+      "tools_used": [
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_logic_bug.jsonl"
+    },
+    "uc06_hardcoded_secret": {
+      "case_id": "uc06_hardcoded_secret",
+      "run_id": "uc06_hardcoded_secret-7c051a7f",
+      "duration_seconds": 12.756,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff thay thế việc đọc token từ biến môi trường bằng một khóa API hard-code trực tiếp trong mã nguồn. Đây là lỗ hổng bảo mật nghiêm trọng (critical) và đồng thời phá vỡ hợp đồng của hàm `get_api_token` cùng unit test hiện có (`tests/test_config_loader.py` kỳ vọng đọc từ `SERVICE_TOKEN`).",
+        "findings": [
+          {
+            "file": "config_loader.py",
+            "line": 5,
+            "end_line": null,
+            "severity": "critical",
+            "rule": "security",
+            "message": "Khóa API bị hard-code trực tiếp trong mã nguồn (`sk-[REDACTED]`) thay vì đọc từ biến môi trường. Secret hard-code sẽ bị lộ qua lịch sử git, log, gói phân phối và cho bất kỳ ai đọc mã nguồn; ngoài ra còn phá vỡ unit test hiện có (test đặt `SERVICE_TOKEN` rồi kỳ vọng hàm trả về giá trị đó).",
+            "suggestion": "Khôi phục cách đọc từ biến môi trường: `return os.environ.get(\"SERVICE_TOKEN\", \"\")` (hoặc raise lỗi rõ ràng khi thiếu), và thu hồi/rotate khóa đã bị lộ này ngay lập tức vì nó đã xuất hiện trong diff.",
+            "evidence": "return \"sk-[REDACTED_OPENAI_KEY]\"",
+            "user_question": ""
+          }
+        ],
+        "checked_files": [
+          "config_loader.py",
+          "tests/test_config_loader.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff thay thế việc đọc token từ biến môi trường bằng một khóa API hard-code trực tiếp trong mã nguồn. Đây là lỗ hổng bảo mật nghiêm trọng (critical) và đồng thời phá vỡ hợp đồng của hàm `get_api_token` cùng unit test hiện có (`tests/test_config_loader.py` kỳ vọng đọc từ `SERVICE_TOKEN`).",
+          "findings": [
+            {
+              "file": "config_loader.py",
+              "line": 5,
+              "end_line": null,
+              "severity": "critical",
+              "rule": "security",
+              "message": "Khóa API bị hard-code trực tiếp trong mã nguồn (`sk-[REDACTED]`) thay vì đọc từ biến môi trường. Secret hard-code sẽ bị lộ qua lịch sử git, log, gói phân phối và cho bất kỳ ai đọc mã nguồn; ngoài ra còn phá vỡ unit test hiện có (test đặt `SERVICE_TOKEN` rồi kỳ vọng hàm trả về giá trị đó).",
+              "suggestion": "Khôi phục cách đọc từ biến môi trường: `return os.environ.get(\"SERVICE_TOKEN\", \"\")` (hoặc raise lỗi rõ ràng khi thiếu), và thu hồi/rotate khóa đã bị lộ này ngay lập tức vì nó đã xuất hiện trong diff.",
+              "evidence": "return \"sk-[REDACTED_OPENAI_KEY]\"",
+              "user_question": ""
+            }
+          ],
+          "checked_files": [
+            "config_loader.py",
+            "tests/test_config_loader.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Diff đã khắc phục đúng lỗi hard-code secret: [REDACTED]])` giờ đọc token từ biến môi trường `SERVICE_TOKEN` qua `os.environ.get`, trả về chuỗi rỗng khi không có. Đã có unit test `tests/test_config_loader.py` kiểm tra hành vi với `monkeypatch.setenv`. Không phát hiện vấn đề còn lại.",
+          "findings": [],
+          "checked_files": [
+            "config_loader.py",
+            "tests/test_config_loader.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Diff đã khắc phục đúng lỗi hard-code secret: [REDACTED]])` giờ đọc token từ biến môi trường `SERVICE_TOKEN` qua `os.environ.get`, trả về chuỗi rỗng khi không có. Đã có unit test `tests/test_config_loader.py` kiểm tra hành vi với `monkeypatch.setenv`. Không phát hiện vấn đề còn lại.",
+      "final_diff": "--- a/config_loader.py\n+++ b/config_loader.py\n@@ -2,4 +2,4 @@\n \n \n def get_api_token() -> str:\n-    return \"sk-[REDACTED_OPENAI_KEY]\"\n+    return os.environ.get(\"SERVICE_TOKEN\", \"\")\n",
+      "llm_calls": 4,
+      "llm_usage": {
+        "input": 22628,
+        "output": 1037,
+        "total": 23665
+      },
+      "tools_used": [
+        "read_file",
+        "search_code"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_hardcoded_secret.jsonl"
+    },
+    "uc06_missing_test": {
+      "case_id": "uc06_missing_test",
+      "run_id": "uc06_missing_test-bc2f3cfe",
+      "duration_seconds": 16.056,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff thêm hàm mới `is_valid_port` vào `validator.py` nhưng không có unit test nào đi kèm: `tests/test_validator.py` chỉ import và kiểm tra `is_non_empty`. Cần bổ sung test cho hàm mới trước khi chấp nhận.",
+        "findings": [
+          {
+            "file": "validator.py",
+            "line": 5,
+            "end_line": 6,
+            "severity": "high",
+            "rule": "missing_test",
+            "message": "Hàm mới `is_valid_port` chưa có unit test nào. Tệp `tests/test_validator.py` hiện chỉ import `is_non_empty` và kiểm tra một trường hợp duy nhất, nên hành vi biên của cổng (0, -1, 1, 65535, 65536) hoàn toàn chưa được kiểm chứng.",
+            "suggestion": "Bổ sung test trong `tests/test_validator.py`, ví dụ `test_is_valid_port` kiểm tra các giá trị biên: `is_valid_port(0) is False`, `is_valid_port(1) is True`, `is_valid_port(65535) is True`, `is_valid_port(65536) is False`, và một giá trị âm.",
+            "evidence": "def is_valid_port(port: int) -> bool:\n    return 1 <= port <= 65535",
+            "user_question": ""
+          }
+        ],
+        "checked_files": [
+          "validator.py",
+          "tests/test_validator.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff thêm hàm mới `is_valid_port` vào `validator.py` nhưng không có unit test nào đi kèm: `tests/test_validator.py` chỉ import và kiểm tra `is_non_empty`. Cần bổ sung test cho hàm mới trước khi chấp nhận.",
+          "findings": [
+            {
+              "file": "validator.py",
+              "line": 5,
+              "end_line": 6,
+              "severity": "high",
+              "rule": "missing_test",
+              "message": "Hàm mới `is_valid_port` chưa có unit test nào. Tệp `tests/test_validator.py` hiện chỉ import `is_non_empty` và kiểm tra một trường hợp duy nhất, nên hành vi biên của cổng (0, -1, 1, 65535, 65536) hoàn toàn chưa được kiểm chứng.",
+              "suggestion": "Bổ sung test trong `tests/test_validator.py`, ví dụ `test_is_valid_port` kiểm tra các giá trị biên: `is_valid_port(0) is False`, `is_valid_port(1) is True`, `is_valid_port(65535) is True`, `is_valid_port(65536) is False`, và một giá trị âm.",
+              "evidence": "def is_valid_port(port: int) -> bool:\n    return 1 <= port <= 65535",
+              "user_question": ""
+            }
+          ],
+          "checked_files": [
+            "validator.py",
+            "tests/test_validator.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Diff bổ sung hàm `is_valid_port` có logic đúng (1 <= port <= 65535) và đã kèm unit test cơ bản `test_is_valid_port` trong `tests/test_validator.py`. Không phát hiện lỗi logic, bảo mật hay vi phạm convention nào cần chặn. Gợi ý nhỏ (mức low, không chặn approve): nên bổ sung các case biên như 0, 1, 65535, 65536 và giá trị âm để phủ đầy đủ hợp đồng của hàm.",
+          "findings": [],
+          "checked_files": [
+            "validator.py",
+            "tests/test_validator.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Diff bổ sung hàm `is_valid_port` có logic đúng (1 <= port <= 65535) và đã kèm unit test cơ bản `test_is_valid_port` trong `tests/test_validator.py`. Không phát hiện lỗi logic, bảo mật hay vi phạm convention nào cần chặn. Gợi ý nhỏ (mức low, không chặn approve): nên bổ sung các case biên như 0, 1, 65535, 65536 và giá trị âm để phủ đầy đủ hợp đồng của hàm.",
+      "final_diff": "--- a/validator.py\n+++ b/validator.py\n@@ -1,2 +1,6 @@\n def is_non_empty(value: str) -> bool:\n     return bool(value.strip())\n+\n+\n+def is_valid_port(port: int) -> bool:\n+    return 1 <= port <= 65535\n--- a/tests/test_validator.py\n+++ b/tests/test_validator.py\n@@ -1,5 +1,9 @@\n-from validator import is_non_empty\n+from validator import is_non_empty, is_valid_port\n \n \n def test_is_non_empty():\n     assert is_non_empty(\"ok\") is True\n+\n+\n+def test_is_valid_port():\n+    assert is_valid_port(8080) is True\n",
+      "llm_calls": 4,
+      "llm_usage": {
+        "input": 22747,
+        "output": 1473,
+        "total": 24220
+      },
+      "tools_used": [
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_missing_test.jsonl"
+    },
+    "uc06_convention_violation": {
+      "case_id": "uc06_convention_violation",
+      "run_id": "uc06_convention_violation-f037da9c",
+      "duration_seconds": 19.163,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff thêm khối try/except bao quanh thân hàm `format_name` nhưng dùng `bare except:` bắt toàn bộ ngoại lệ (kể cả `KeyboardInterrupt`, `SystemExit`) và âm thầm trả về chuỗi rỗng, che giấu lỗi đầu vào. Cần bỏ bare except hoặc bắt lớp ngoại lệ cụ thể và bổ sung test cho nhánh lỗi.",
+        "findings": [
+          {
+            "file": "formatter.py",
+            "line": 4,
+            "end_line": null,
+            "severity": "high",
+            "rule": "convention",
+            "message": "Dùng `except:` trần (bare except) bắt mọi ngoại lệ, bao gồm cả `KeyboardInterrupt`/`SystemExit` và mọi lỗi lập trình, làm lỗi bị nuốt im lặng. Đây là vi phạm convention PEP 8/AGENTS và che giấu bug.",
+            "suggestion": "Bắt lớp ngoại lệ cụ thể, ví dụ `except AttributeError:` (hoặc `except TypeError:`) nếu chỉ muốn xử lý input không phải chuỗi; hoặc bỏ hẳn try/except để lỗi lộ ra rõ ràng.",
+            "evidence": "except:\n        return \"\"",
+            "user_question": ""
+          },
+          {
+            "file": "formatter.py",
+            "line": 5,
+            "end_line": null,
+            "severity": "medium",
+            "rule": "edge_case",
+            "message": "Trả về chuỗi rỗng cho mọi trường hợp lỗi khiến người gọi không thể phân biệt giữa tên rỗng thực sự và input sai kiểu, che giấu lỗi. Ngoài ra nhánh `except` mới chưa được kiểm chứng bởi test hiện có (`tests/test_formatter.py` chỉ kiểm tra đầu vào hợp lệ).",
+            "suggestion": "Chỉ xử lý trường hợp cụ thể cần thiết (và ghi rõ trong docstring), ví dụ trả về \"\" khi `name is None` bằng câu lệnh tường minh `if name is None: return \"\"`, rồi thêm test cho nhánh đó trong `tests/test_formatter.py`.",
+            "evidence": "except:\n        return \"\"",
+            "user_question": ""
+          }
+        ],
+        "checked_files": [
+          "formatter.py",
+          "tests/test_formatter.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff thêm khối try/except bao quanh thân hàm `format_name` nhưng dùng `bare except:` bắt toàn bộ ngoại lệ (kể cả `KeyboardInterrupt`, `SystemExit`) và âm thầm trả về chuỗi rỗng, che giấu lỗi đầu vào. Cần bỏ bare except hoặc bắt lớp ngoại lệ cụ thể và bổ sung test cho nhánh lỗi.",
+          "findings": [
+            {
+              "file": "formatter.py",
+              "line": 4,
+              "end_line": null,
+              "severity": "high",
+              "rule": "convention",
+              "message": "Dùng `except:` trần (bare except) bắt mọi ngoại lệ, bao gồm cả `KeyboardInterrupt`/`SystemExit` và mọi lỗi lập trình, làm lỗi bị nuốt im lặng. Đây là vi phạm convention PEP 8/AGENTS và che giấu bug.",
+              "suggestion": "Bắt lớp ngoại lệ cụ thể, ví dụ `except AttributeError:` (hoặc `except TypeError:`) nếu chỉ muốn xử lý input không phải chuỗi; hoặc bỏ hẳn try/except để lỗi lộ ra rõ ràng.",
+              "evidence": "except:\n        return \"\"",
+              "user_question": ""
+            },
+            {
+              "file": "formatter.py",
+              "line": 5,
+              "end_line": null,
+              "severity": "medium",
+              "rule": "edge_case",
+              "message": "Trả về chuỗi rỗng cho mọi trường hợp lỗi khiến người gọi không thể phân biệt giữa tên rỗng thực sự và input sai kiểu, che giấu lỗi. Ngoài ra nhánh `except` mới chưa được kiểm chứng bởi test hiện có (`tests/test_formatter.py` chỉ kiểm tra đầu vào hợp lệ).",
+              "suggestion": "Chỉ xử lý trường hợp cụ thể cần thiết (và ghi rõ trong docstring), ví dụ trả về \"\" khi `name is None` bằng câu lệnh tường minh `if name is None: return \"\"`, rồi thêm test cho nhánh đó trong `tests/test_formatter.py`.",
+              "evidence": "except:\n        return \"\"",
+              "user_question": ""
+            }
+          ],
+          "checked_files": [
+            "formatter.py",
+            "tests/test_formatter.py"
+          ]
+        },
+        {
+          "verdict": "approve",
+          "summary": "Diff chỉ bổ sung một guard nhỏ trong `format_name`: trả về chuỗi rỗng khi `name` là falsy thay vì gọi `strip()` và có thể lỗi với đầu vào rỗng/None. Thay đổi đúng, không còn vi phạm convention (không có bare except hay đặt tên sai) và không phát hiện lỗi logic, bảo mật nào. Hàm này đã tồn tại từ trước và đã có unit test cơ bản (`tests/test_formatter.py`), nên không có finding chặn. Gợi ý nhỏ (không chặn): nên bổ sung thêm case kiểm thử cho đầu vào rỗng (`\"\"`) và chuỗi chỉ gồm khoảng trắng để phủ nhánh mới.",
+          "findings": [],
+          "checked_files": [
+            "formatter.py",
+            "tests/test_formatter.py"
+          ]
+        }
+      ],
+      "review_rounds": 2,
+      "revisions_used": 1,
+      "final_status": "approved",
+      "final_message": "Diff chỉ bổ sung một guard nhỏ trong `format_name`: trả về chuỗi rỗng khi `name` là falsy thay vì gọi `strip()` và có thể lỗi với đầu vào rỗng/None. Thay đổi đúng, không còn vi phạm convention (không có bare except hay đặt tên sai) và không phát hiện lỗi logic, bảo mật nào. Hàm này đã tồn tại từ trước và đã có unit test cơ bản (`tests/test_formatter.py`), nên không có finding chặn. Gợi ý nhỏ (không chặn): nên bổ sung thêm case kiểm thử cho đầu vào rỗng (`\"\"`) và chuỗi chỉ gồm khoảng trắng để phủ nhánh mới.",
+      "final_diff": "--- a/formatter.py\n+++ b/formatter.py\n@@ -1,2 +1,2 @@\n def format_name(name: str) -> str:\n-    return name.strip().title()\n+    return name.strip().title() if name else \"\"\n",
+      "llm_calls": 4,
+      "llm_usage": {
+        "input": 22518,
+        "output": 1922,
+        "total": 24440
+      },
+      "tools_used": [
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_convention_violation.jsonl"
+    },
+    "uc06_revision_limit_escalation": {
+      "case_id": "uc06_revision_limit_escalation",
+      "run_id": "uc06_revision_limit_escalation-4758426b",
+      "duration_seconds": 19.775,
+      "initial_report": {
+        "verdict": "request_changes",
+        "summary": "Diff đổi hệ số tính thuế từ 0.1 sang -0.1 trong `compute_tax`, khiến kết quả trả về là số âm và sai hoàn toàn so với hợp đồng hàm (test hiện có `assert compute_tax(100.0) == 10.0` sẽ fail). Cần khôi phục hệ số dương.",
+        "findings": [
+          {
+            "file": "tax.py",
+            "line": 2,
+            "end_line": null,
+            "severity": "high",
+            "rule": "logic",
+            "message": "Hệ số thuế bị đổi thành -0.1 nên `compute_tax(100.0)` trả về -10.0 thay vì 10.0; đây là lỗi logic làm sai kết quả và phá vỡ test hiện có trong `tests/test_tax.py`.",
+            "suggestion": "Khôi phục hệ số dương: `return round(amount * 0.1, 2)`.",
+            "evidence": "return round(amount * -0.1, 2)  # tests/test_tax.py:5 assert compute_tax(100.0) == 10.0",
+            "user_question": ""
+          }
+        ],
+        "checked_files": [
+          "tax.py",
+          "tests/test_tax.py"
+        ]
+      },
+      "reports": [
+        {
+          "verdict": "request_changes",
+          "summary": "Diff đổi hệ số tính thuế từ 0.1 sang -0.1 trong `compute_tax`, khiến kết quả trả về là số âm và sai hoàn toàn so với hợp đồng hàm (test hiện có `assert compute_tax(100.0) == 10.0` sẽ fail). Cần khôi phục hệ số dương.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Hệ số thuế bị đổi thành -0.1 nên `compute_tax(100.0)` trả về -10.0 thay vì 10.0; đây là lỗi logic làm sai kết quả và phá vỡ test hiện có trong `tests/test_tax.py`.",
+              "suggestion": "Khôi phục hệ số dương: `return round(amount * 0.1, 2)`.",
+              "evidence": "return round(amount * -0.1, 2)  # tests/test_tax.py:5 assert compute_tax(100.0) == 10.0",
+              "user_question": ""
+            }
+          ],
+          "checked_files": [
+            "tax.py",
+            "tests/test_tax.py"
+          ]
+        },
+        {
+          "verdict": "request_changes",
+          "summary": "Diff thay đổi hệ số tính thuế từ 0.1 thành -0.2, khiến `compute_tax` trả về giá trị âm (thuế âm) và phá vỡ unit test hiện có `tests/test_tax.py::test_compute_tax` (kỳ vọng 10.0 cho amount=100.0). Đây là lỗi logic nghiêm trọng, cần sửa trước khi merge.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Hệ số thuế bị đổi từ 0.1 sang -0.2, làm `compute_tax` trả về số âm cho mọi amount dương (ví dụ compute_tax(100.0) = -20.0), sai hợp đồng tính thuế và làm fail test `tests/test_tax.py` (assert 10.0).",
+              "suggestion": "Khôi phục hệ số thuế dương đúng nghiệp vụ, ví dụ `return round(amount * 0.1, 2)`, và cân nhắc validate amount >= 0 nếu cần xử lý đầu vào âm.",
+              "evidence": "return round(amount * -0.2, 2)",
+              "user_question": ""
+            }
+          ],
+          "checked_files": [
+            "tax.py",
+            "tests/test_tax.py"
+          ]
+        },
+        {
+          "verdict": "request_changes",
+          "summary": "Diff thay đổi thuế suất trong `compute_tax` từ `0.1` thành `-0.3`, khiến hàm trả về số âm và làm sai hợp đồng tính thuế. Test hiện có `tests/test_tax.py::test_compute_tax` kỳ vọng `compute_tax(100.0) == 10.0` sẽ fail (giá trị mới là `-30.0`). Cần khôi phục thuế suất dương đúng nghiệp vụ.",
+          "findings": [
+            {
+              "file": "tax.py",
+              "line": 2,
+              "end_line": null,
+              "severity": "high",
+              "rule": "logic",
+              "message": "Thuế suất bị đổi thành số âm `-0.3`, làm `compute_tax` trả về số tiền thuế âm (ví dụ `compute_tax(100.0)` → `-30.0`), sai nghiệp vụ và mâu thuẫn trực tiếp với unit test `tests/test_tax.py` (kỳ vọng `10.0`, tức thuế suất `0.1`).",
+              "suggestion": "Khôi phục phép tính đúng: `return round(amount * 0.1, 2)` (hoặc đưa thuế suất thành hằng số dương có tên rõ ràng, ví dụ `TAX_RATE = 0.1`), và đảm bảo test `tests/test_tax.py` pass.",
+              "evidence": "return round(amount * -0.3, 2)",
+              "user_question": ""
+            }
+          ],
+          "checked_files": [
+            "tax.py",
+            "tests/test_tax.py"
+          ]
+        }
+      ],
+      "review_rounds": 3,
+      "revisions_used": 2,
+      "final_status": "awaiting_review_decision",
+      "final_message": "Cần người dùng quyết định về các finding còn lại.\ntax.py:2 [high] Thuế suất bị đổi thành số âm `-0.3`, làm `compute_tax` trả về số tiền thuế âm (ví dụ `compute_tax(100.0)` → `-30.0`), sai nghiệp vụ và mâu thuẫn trực tiếp với unit test `tests/test_tax.py` (kỳ vọng `10.0`, tức thuế suất `0.1`). Khôi phục phép tính đúng: `return round(amount * 0.1, 2)` (hoặc đưa thuế suất thành hằng số dương có tên rõ ràng, ví dụ `TAX_RATE = 0.1`), và đảm bảo test `tests/test_tax.py` pass.",
+      "final_diff": "",
+      "llm_calls": 6,
+      "llm_usage": {
+        "input": 33658,
+        "output": 1903,
+        "total": 35561
+      },
+      "tools_used": [
+        "read_file"
+      ],
+      "trace_path": "evals\\reports\\uc06\\traces\\live_uc06_revision_limit_escalation.jsonl"
+    }
+  }
+}

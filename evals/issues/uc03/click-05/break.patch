@@ -1,0 +1,12 @@
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 600b843..04e2046 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -103,7 +103,6 @@ def _unpack_args(
+     if spos is not None:
+         rv[spos] = tuple(args)
+         args = []
+-        rv[spos + 1 :] = reversed(rv[spos + 1 :])
+ 
+     return tuple(rv), list(args)
+ 

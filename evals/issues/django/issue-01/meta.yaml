@@ -1,0 +1,19 @@
+id: "django-01"
+repo: "django/django"
+difficulty: "hard"
+level: "Khó"
+target_files:
+  - "django/db/models/sql/query.py"
+  - "django/db/models/sql/where.py"
+test_command: "python tests/runtests.py queries.test_q --settings=test_sqlite"
+hidden_test_command: "pytest evals/issues/django/issue-01/hidden_tests/"
+timeout_seconds: 300
+max_tokens_budget: 60000
+expected_patch_max_lines: 50
+allowed_tools:
+  - "read_file"
+  - "search_code"
+  - "apply_patch"
+  - "run_tests"
+
+

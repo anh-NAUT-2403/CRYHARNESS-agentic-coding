@@ -1,0 +1,24 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e630501..7f82307 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2844,7 +2844,7 @@ class Option(Parameter):
+             extra_str = "; ".join(extra)
+             help = f"{help}  [{extra_str}]" if help else f"[{extra_str}]"
+ 
+-        return ("; " if any_prefix_is_slash else " / ").join(rv), help
++        return ("; " if any_prefix_is_slash else ", ").join(rv), help
+ 
+     @t.overload
+     def get_default(
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index ddd2a2f..608006a 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -297,5 +297,5 @@ def join_options(options: t.Sequence[str]) -> t.Tuple[str, bool]:
+ 
+         rv.append((len(prefix), opt))
+ 
+-    rv.sort(key=lambda x: x[0])
++    rv.sort(key=lambda x: x[0], reverse=True)
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash

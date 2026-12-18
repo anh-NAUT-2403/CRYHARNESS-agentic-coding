@@ -1,0 +1,18 @@
+id: "requests-01"
+repo: "psf/requests"
+difficulty: "easy"
+level: "Dễ"
+target_files:
+  - "requests/models.py"
+test_command: "pytest tests/test_models.py -k test_prepare_url"
+hidden_test_command: "pytest evals/issues/requests/issue-01/hidden_tests/"
+timeout_seconds: 90
+max_tokens_budget: 15000
+expected_patch_max_lines: 20
+allowed_tools:
+  - "read_file"
+  - "search_code"
+  - "apply_patch"
+  - "run_tests"
+
+

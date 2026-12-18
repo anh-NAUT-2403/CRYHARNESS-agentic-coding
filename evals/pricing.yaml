@@ -1,0 +1,7 @@
+# Giá ước tính (USD / 1 triệu token) để tính chi phí khi API không trả về cost.
+# Nguồn: bảng giá công khai OpenRouter (https://openrouter.ai/api/v1/models), tra ngày 2026-12-13.
+default: deepseek/deepseek-v4.1-flash-1214
+models:
+  deepseek/deepseek-v4.1-flash-1214: {input: 0.15, output: 0.60}
+  deepseek/deepseek-v4.1-flash: {input: 0.05, output: 0.48}
+  deepseek/deepseek-v4-pro: {input: 0.89, output: 1.51}

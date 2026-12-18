@@ -1,0 +1,19 @@
+#!/bin/sh
+if [ -x ".venv/Scripts/python.exe" ]; then
+  exec ".venv/Scripts/python.exe" scripts/check_test_repos.py "$@"
+fi
+if [ -x ".venv/bin/python" ]; then
+  exec ".venv/bin/python" scripts/check_test_repos.py "$@"
+fi
+if command -v python3 >/dev/null 2>&1 && python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; then
+  exec python3 scripts/check_test_repos.py "$@"
+fi
+if command -v py >/dev/null 2>&1 && py -3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; then
+  exec py -3 scripts/check_test_repos.py "$@"
+fi
+if command -v python >/dev/null 2>&1 && python -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; then
+  exec python scripts/check_test_repos.py "$@"
+fi
+echo "Python 3.11 or newer not found. Install project dependencies or create .venv." >&2
+exit 1
+

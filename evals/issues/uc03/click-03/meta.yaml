@@ -1,0 +1,6 @@
+id: click-03
+repo: click
+kind: hanging_test
+expect: fix
+files:
+  - src/click/core.py

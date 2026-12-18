@@ -1,0 +1,629 @@
+/* Giao diện tối giản: thanh bên + vùng làm việc giữa + trace bên phải. Nạp sau style.css. */
+:root {
+  --bg: #141414;
+  --panel: #181818;
+  --raised: #222222;
+  --input: #242424;
+  --edge: #2a2a2a;
+  --edge-strong: #343434;
+  --text: #e8e8e8;
+  --soft: #a9a9a9;
+  --faint: #7a7a7a;
+  --accent: #5b6fd6;
+  --accent-soft: #8e9de6;
+  --ok: #6fbf8e;
+  --green: #6f82dc;
+  --bad: #e07a6a;
+  --warn: #d9b45c;
+  color: var(--text);
+  background: var(--bg);
+}
+body {
+  background: radial-gradient(1200px 700px at 55% 45%, #1c1c1d 0%, var(--bg) 70%);
+  color: var(--text);
+}
+
+/* ---------- khung chính ---------- */
+@media (min-width: 851px) {
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    height: 100dvh;
+    min-height: 520px;
+  }
+}
+@media (max-width: 850px) {
+  main {
+    min-height: 100dvh;
+    padding: 12px;
+  }
+}
+.panel-resizer::before,
+.panel-resizer::after {
+  opacity: 0.35;
+}
+
+/* ---------- thanh bên ---------- */
+.projects-panel {
+  background: var(--panel);
+  border: 0;
+  border-right: 1px solid var(--edge);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 8px;
+}
+.app-name {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--soft);
+}
+.icon-btn:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+.new-session {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  margin: 2px 2px 8px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 10px;
+  background: #2a2a2a;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 550;
+}
+.new-session:hover:not(:disabled) {
+  background: #313131;
+}
+.side-nav {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--soft);
+  font-size: 13px;
+  text-align: left;
+}
+.side-link svg {
+  width: 16px;
+  height: 16px;
+}
+.side-link:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+.side-link[aria-current="page"] {
+  background: #262626;
+  color: var(--text);
+}
+.side-section {
+  min-height: 0;
+  height: auto;
+  padding: 6px 6px 4px 10px;
+  border: 0;
+  background: transparent;
+}
+.side-section h2 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--faint);
+}
+.projects-panel .project-list {
+  flex: 1;
+  padding: 0 2px;
+}
+.projects-panel .project-list a,
+.projects-panel .project-list button {
+  color: var(--soft);
+}
+.projects-panel [aria-current] {
+  color: var(--text);
+}
+
+/* ---------- vùng chat ---------- */
+.chat-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.chat-panel > .panel-header {
+  border: 0;
+  background: transparent;
+  min-height: 52px;
+}
+#chat-title {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--soft);
+}
+.chat-actions button {
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--soft);
+  font-size: 12px;
+}
+.chat-actions button:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--text);
+}
+.messages {
+  background: transparent;
+}
+.messages > * {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.empty-icon {
+  display: none !important;
+}
+.empty-chat p {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+/* Chưa có hội thoại: kéo ô nhập lên giữa màn hình như trang bắt đầu. */
+.chat-panel:has(#empty-chat) .messages {
+  flex: 0 0 auto;
+  min-height: 34vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 26px;
+}
+.chat-panel:has(#empty-chat) .composer {
+  margin-bottom: auto;
+}
+
+/* ---------- ô nhập ---------- */
+.composer {
+  background: transparent;
+  border: 0;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+}
+.composer-box {
+  background: var(--input);
+  border: 1px solid var(--edge-strong);
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.composer-box:focus-within {
+  border-color: #454545;
+}
+.composer textarea {
+  background: transparent;
+  color: var(--text);
+}
+.composer textarea::placeholder {
+  color: var(--faint);
+}
+.composer-toolbar {
+  gap: 8px;
+}
+.context-add-btn {
+  border: 1px solid var(--edge-strong);
+  background: transparent;
+  color: var(--soft);
+}
+.composer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 40%;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--soft);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.composer-pill svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.composer-model {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 38%;
+}
+#send {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+#send:disabled {
+  background: #3a4060;
+  opacity: 1;
+  color: #aab;
+}
+.composer .notice {
+  text-align: center;
+  color: var(--faint);
+}
+
+/* ---------- trace bên phải ---------- */
+.trace-panel {
+  background: #171717;
+  border: 0;
+  border-left: 1px solid var(--edge);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--text);
+}
+.trace-panel .panel-header {
+  border-color: var(--edge);
+}
+
+/* ---------- dialog ---------- */
+dialog {
+  background: #1c1c1c;
+  color: var(--text);
+  border: 1px solid var(--edge-strong);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+dialog input,
+dialog textarea {
+  background: var(--input);
+  color: var(--text);
+  border-color: var(--edge-strong);
+}
+
+/* ---------- dashboard / trace & audit ---------- */
+body.view-insights .chat-panel,
+body.view-insights .trace-panel,
+body.view-insights #resizer-right {
+  display: none;
+}
+.insights-view {
+  grid-column: 3 / -1;
+  overflow: auto;
+  padding: 26px 34px 40px;
+}
+.insight-page {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.insight-page h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 550;
+}
+.insight-page h2 {
+  margin: 30px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.insight-sub {
+  margin: 0 0 18px;
+  color: var(--faint);
+  font-size: 13px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+.kpi {
+  padding: 14px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #1a1a1a;
+}
+.kpi span {
+  display: block;
+  color: var(--faint);
+  font-size: 12px;
+}
+.kpi strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.card {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.card-pad {
+  padding: 14px 16px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+.chart-title {
+  margin: 0 0 8px;
+  color: var(--soft);
+  font-size: 12px;
+}
+.chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.chart text {
+  fill: var(--soft);
+  font-size: 11px;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.data-table th,
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--edge);
+  text-align: left;
+  vertical-align: top;
+}
+.data-table th {
+  color: var(--faint);
+  font-weight: 500;
+  background: #1c1c1c;
+  position: sticky;
+  top: 0;
+}
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--edge-strong);
+  color: var(--soft);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.badge.ok {
+  color: var(--ok);
+  border-color: #2f5a40;
+}
+.badge.bad {
+  color: var(--bad);
+  border-color: #6a352d;
+}
+.badge.warn {
+  color: var(--warn);
+  border-color: #5e4c22;
+}
+.delta-up {
+  color: var(--ok);
+}
+.delta-down {
+  color: var(--bad);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.toolbar select,
+.toolbar input {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+.btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 12.5px;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 6px 0 16px;
+}
+.tabs button {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--soft);
+}
+.tabs button[aria-selected="true"] {
+  background: #262626;
+  color: var(--text);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 12px;
+  min-height: 560px;
+}
+.trace-files {
+  max-height: 70vh;
+  overflow: auto;
+}
+.trace-file {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  background: transparent;
+  color: var(--soft);
+  text-align: left;
+  font-size: 12px;
+}
+.trace-file strong {
+  display: block;
+  color: var(--text);
+  font-weight: 500;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trace-file[aria-current="true"],
+.trace-file:hover {
+  background: #222;
+}
+.events {
+  max-height: 64vh;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.event {
+  display: grid;
+  grid-template-columns: 46px 150px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 12px;
+  border-bottom: 1px solid #202020;
+}
+.event .kind {
+  color: var(--accent-soft);
+}
+.event .kind.k-guard,
+.event .kind.k-injection {
+  color: var(--bad);
+}
+.event .kind.k-llm {
+  color: var(--warn);
+}
+.event .body {
+  color: var(--soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.empty-note {
+  padding: 18px;
+  color: var(--faint);
+  font-size: 13px;
+}
+.hash {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+}
+@media (max-width: 850px) {
+  .insights-view {
+    grid-column: 1 / -1;
+    padding: 16px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+.empty-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: 0;
+}
+@media (max-width: 720px) {
+  .chat-panel > .panel-header {
+    gap: 8px;
+  }
+  #toggle-projects {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    border: 1px solid var(--edge-strong);
+    background: var(--panel);
+    color: var(--soft);
+    padding: 0;
+  }
+  .chat-panel > .panel-header,
+  .insights-view {
+    padding-left: 52px;
+  }
+  .projects-panel {
+    display: none;
+    top: 64px;
+    border-radius: 0;
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5);
+  }
+  .projects-panel.is-visible {
+    display: flex;
+  }
+}

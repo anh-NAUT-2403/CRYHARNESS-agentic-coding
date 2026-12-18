@@ -1,0 +1,7 @@
+{"run_id": "uc06_clean_diff-22656f81", "seq": 1, "ts": "2026-12-12T13:18:25.728+00:00", "kind": "review.reviewer.start", "revision": 0}
+{"run_id": "uc06_clean_diff-22656f81", "seq": 2, "ts": "2026-12-12T13:18:25.732+00:00", "kind": "skill.load", "name": "code-review", "path": "skills/code-review/SKILL.md"}
+{"run_id": "uc06_clean_diff-22656f81", "seq": 3, "ts": "2026-12-12T13:18:25.755+00:00", "kind": "review.tool_budget", "budget": 5, "preloaded": true}
+{"run_id": "uc06_clean_diff-22656f81", "seq": 4, "ts": "2026-12-12T13:18:25.765+00:00", "kind": "llm.call", "step": 1, "input_tokens": 100, "output_tokens": 20, "context_by_source": {"files": 5, "chat": 0, "system_prompt": 25, "skill": 37, "other": 33}, "context_contents": {"messages": [{"role": "system", "chars": 9503}, {"role": "user", "chars": 1476}], "tools": ["list_dir", "read_file", "search_code", "submit_review"]}, "cached_input_tokens": 0, "cost_usd": null, "duration_ms": 0.22, "stop_reason": "tool_use", "requested_tools": ["submit_review"]}
+{"run_id": "uc06_clean_diff-22656f81", "seq": 5, "ts": "2026-12-12T13:18:25.768+00:00", "kind": "submit.ok", "step": 1, "repairs": 0}
+{"run_id": "uc06_clean_diff-22656f81", "seq": 6, "ts": "2026-12-12T13:18:25.769+00:00", "kind": "review.verdict", "revision": 0, "verdict": "approve", "findings": 0, "summary": "Diff sạch, tuân thủ convention và có test đầy đủ.", "resumed": false}
+{"run_id": "uc06_clean_diff-22656f81", "seq": 7, "ts": "2026-12-12T13:18:25.769+00:00", "kind": "review.reviewer.end", "revision": 0, "duration_ms": 40.68}
